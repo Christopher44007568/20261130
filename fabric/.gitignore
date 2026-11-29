@@ -1,0 +1,4 @@
+# Local build output from `go build ./...`
+/fabric
+*.test
+*.out
