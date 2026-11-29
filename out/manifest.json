@@ -1,0 +1,21 @@
+{
+  "input": "synthetic demo",
+  "angle_unit": "auto",
+  "stats": {
+    "Input": 54632,
+    "Invalid": 0,
+    "RangeReject": 0,
+    "HullRejected": 2598,
+    "Kept": 52034,
+    "WeakEchoes": 2438
+  },
+  "figures": [
+    "out/00_raw_points.png",
+    "out/01_structure.png",
+    "out/02_planar_slices.png",
+    "out/demo_sonar.csv"
+  ],
+  "hull_radius_m": 1.25,
+  "slice_thickness_m": 0.9,
+  "coordinate_system": "+x forward, +y port, +z up; heading rotates +x toward +y"
+}
