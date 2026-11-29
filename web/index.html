@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110f">
+  <title>Northbank — Urban Massing Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="app">
+    <div class="atmosphere" aria-hidden="true"></div>
+    <canvas id="scene" aria-label="Interactive three-dimensional city model"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <div>
+          <strong>NORTHBANK</strong>
+          <span>URBAN MASSING LAB</span>
+        </div>
+      </div>
+      <div class="topbar-center">
+        <span class="section-code">SECTOR 04</span>
+        <span class="topbar-divider"></span>
+        <span>EXTRUSION STUDY</span>
+      </div>
+      <div class="system-state">
+        <span class="live-dot"></span>
+        <span>MODEL LIVE</span>
+        <span class="system-time" id="systemTime">00:00:00</span>
+      </div>
+    </header>
+
+    <aside class="control-panel" aria-label="Model controls">
+      <section class="panel-section lod-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">GEOMETRY CONTROL</span>
+            <h1>Detail matrix</h1>
+          </div>
+          <button class="auto-toggle is-active" id="autoButton" type="button" aria-pressed="true">
+            <span class="auto-glyph" aria-hidden="true">A</span>
+            <span>AUTO</span>
+          </button>
+        </div>
+
+        <div class="lod-stack" id="lodControls" role="group" aria-label="Level of detail">
+          <button class="lod-card" type="button" data-lod="0" aria-pressed="false">
+            <span class="lod-index">01</span>
+            <span class="lod-copy"><b>LOW</b><small>Block massing</small></span>
+            <span class="lod-count" data-count="0">—</span>
+            <span class="lod-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <button class="lod-card" type="button" data-lod="1" aria-pressed="false">
+            <span class="lod-index">02</span>
+            <span class="lod-copy"><b>MEDIUM</b><small>Parapets + roof forms</small></span>
+            <span class="lod-count" data-count="1">—</span>
+            <span class="lod-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <button class="lod-card" type="button" data-lod="2" aria-pressed="false">
+            <span class="lod-index">03</span>
+            <span class="lod-copy"><b>HIGH</b><small>Roof plant + facade grid</small></span>
+            <span class="lod-count" data-count="2">—</span>
+            <span class="lod-meter" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+        </div>
+        <div class="lod-caption">
+          <span id="lodModeLabel">DISTANCE ADAPTIVE</span>
+          <span>BLOCK LEVEL</span>
+        </div>
+      </section>
+
+      <section class="panel-section trust-section">
+        <div class="section-heading compact">
+          <div>
+            <span class="eyebrow">DATA TRUST BOUNDARY</span>
+            <h2>Height clean</h2>
+          </div>
+          <span class="status-pill"><span></span>ACTIVE</span>
+        </div>
+        <div class="clamp-readout">
+          <div>
+            <span>RAW CEILING</span>
+            <strong id="rawMax">—</strong>
+          </div>
+          <span class="clamp-arrow" aria-hidden="true">
+            <i></i>
+            <em>ROBUST CLAMP</em>
+          </span>
+          <div>
+            <span>CLEAN CEILING</span>
+            <strong class="clean-value" id="cleanMax">—</strong>
+          </div>
+        </div>
+        <div class="metric-row">
+          <div><span>BUILDINGS</span><b id="buildingCount">—</b></div>
+          <div><span>FLAGGED</span><b class="warn-value" id="anomalyCount">—</b></div>
+          <div><span>RETAINED</span><b id="retainedCount">100%</b></div>
+        </div>
+        <p class="method-note">Median/MAD limits + local-neighbour guard. Invalid or extreme values are replaced, never culled.</p>
+      </section>
+
+      <section class="panel-section anomaly-section">
+        <div class="section-heading compact">
+          <div>
+            <span class="eyebrow">FLAGGED FOOTPRINTS</span>
+            <h2>Height anomalies</h2>
+          </div>
+          <span class="legend-swatch"><i></i>RETAINED</span>
+        </div>
+        <div class="anomaly-list" id="anomalyList">
+          <div class="empty-row">Scanning model…</div>
+        </div>
+      </section>
+
+      <div class="panel-foot">
+        <span>FBX / GLB READY</span>
+        <span>LOCAL ENU</span>
+        <span>WGS 84</span>
+      </div>
+    </aside>
+
+    <aside class="camera-panel" aria-label="Camera controls">
+      <div class="camera-head">
+        <span class="eyebrow">OBSERVATION</span>
+        <span class="camera-id">CAM / 01</span>
+      </div>
+      <div class="camera-readout">
+        <div class="compass" id="compass" aria-hidden="true">
+          <span class="north">N</span>
+          <i class="needle"></i>
+          <span class="compass-ring"></span>
+        </div>
+        <div class="camera-numbers">
+          <div><span>AZIMUTH</span><b id="azimuthValue">000°</b></div>
+          <div><span>PITCH</span><b id="pitchValue">36.0°</b></div>
+          <div><span>RANGE</span><b id="rangeValue">304m</b></div>
+        </div>
+      </div>
+      <label class="pitch-control" for="pitchSlider">
+        <span>CAMERA PITCH</span>
+        <span class="pitch-limits"><i>08°</i><i>78°</i></span>
+      </label>
+      <input id="pitchSlider" class="range" type="range" min="8" max="78" step="0.5" value="36" aria-label="Camera pitch">
+      <div class="foundation-state">
+        <span class="outline-icon" aria-hidden="true"></span>
+        <span><b>FOUNDATION OUTLINES</b><small>Depth-tested at grade</small></span>
+        <i class="state-check">✓</i>
+      </div>
+    </aside>
+
+    <div class="scene-readout">
+      <span class="crosshair" aria-hidden="true"></span>
+      <div>
+        <span>ORBIT CENTRE</span>
+        <b>40°58'12"N&nbsp;&nbsp;73°58'21"W</b>
+      </div>
+    </div>
+
+    <div class="bottom-hud">
+      <div class="hint-group">
+        <span><kbd>DRAG</kbd> ORBIT</span>
+        <span><kbd>SCROLL</kbd> ZOOM</span>
+        <span><kbd>1—3</kbd> LOD</span>
+        <span><kbd>R</kbd> RESET</span>
+      </div>
+      <div class="lod-summary" id="lodSummary">LOD MIX <b>—</b></div>
+    </div>
+
+    <div class="webgl-warning" id="webglWarning" hidden>
+      <strong>WebGL unavailable</strong>
+      <span>This model needs hardware-accelerated WebGL to display.</span>
+    </div>
+    <div class="focus-toast" id="focusToast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
