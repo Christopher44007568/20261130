@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060a0f">
+  <title>五轴刀路 · 干涉预检</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div>
+          <p class="eyebrow">AXIS / 05 <span>PREFLIGHT</span></p>
+          <h1>五轴刀路干涉预检</h1>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <div class="machine-readout">
+          <span class="micro-label">MACHINE</span>
+          <strong>DMU 50 · TRIFORM</strong>
+        </div>
+        <div class="header-state" id="header-state">
+          <span class="state-dot"></span>
+          <span>GEOMETRY CHECK</span>
+        </div>
+        <button class="icon-button" id="reset-view" title="重置视角" aria-label="重置视角">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v5h5M20 20v-5h-5M5 9a8 8 0 0 1 14-1M19 15a8 8 0 0 1-14 1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="side-panel left-panel">
+        <section class="status-card">
+          <div class="section-kicker"><span class="line"></span>MACHINE SAFETY</div>
+          <div class="safety-headline">
+            <div>
+              <p class="micro-label">夹具干涉</p>
+              <h2 id="collision-state">校验通过</h2>
+            </div>
+            <div class="safety-orbit" id="safety-orbit">
+              <span></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            </div>
+          </div>
+          <div class="clearance-line">
+            <span>最小净空</span>
+            <strong id="clearance-value">+0.00 <small>mm</small></strong>
+          </div>
+          <div class="clearance-bar"><span id="clearance-fill"></span></div>
+          <p class="card-note" id="safety-note">所有插值采样点均位于夹具安全包络之外。</p>
+        </section>
+
+        <section class="metrics-block">
+          <div class="section-kicker"><span class="line"></span>PATH SUMMARY</div>
+          <div class="metric-grid">
+            <div class="metric">
+              <span class="metric-label">总轨迹</span>
+              <strong><span id="stat-length">0</span><small>mm</small></strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">切削 / 空行程</span>
+              <strong><span id="stat-cut">0</span><small>/ <span id="stat-rapid">0</span> mm</small></strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">局部急转</span>
+              <strong id="stat-turns">0<small>处</small></strong>
+            </div>
+            <div class="metric">
+              <span class="metric-label">过切点</span>
+              <strong id="stat-gouges">0<small>处</small></strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="layer-block">
+          <div class="section-kicker"><span class="line"></span>VIEW LAYERS</div>
+          <div class="toggle-list" id="layer-toggles">
+            <button class="toggle-row is-on" data-layer="ribbon">
+              <span class="toggle-dot" style="--dot:#32e0c4"></span><span>路径带</span><span class="switch"><i></i></span>
+            </button>
+            <button class="toggle-row is-on" data-layer="axes">
+              <span class="toggle-dot" style="--dot:#f4d18a"></span><span>刀轴方向</span><span class="switch"><i></i></span>
+            </button>
+            <button class="toggle-row is-on" data-layer="turns">
+              <span class="toggle-dot" style="--dot:#ff5a70"></span><span>急转标记</span><span class="switch"><i></i></span>
+            </button>
+            <button class="toggle-row is-on" data-layer="gouges">
+              <span class="toggle-dot" style="--dot:#ff4d6d"></span><span>过切标记</span><span class="switch"><i></i></span>
+            </button>
+            <button class="toggle-row is-on" data-layer="fixtures">
+              <span class="toggle-dot" style="--dot:#bd8d62"></span><span>夹具与包络</span><span class="switch"><i></i></span>
+            </button>
+            <button class="toggle-row is-on" data-layer="shade">
+              <span class="toggle-dot" style="--dot:#58717b"></span><span>工件方向着色</span><span class="switch"><i></i></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="direction-key">
+          <div class="section-kicker"><span class="line"></span>DIRECTION KEY</div>
+          <div class="direction-scale">
+            <span class="dir-swatch forward"></span>
+            <span>+X 正向</span>
+            <span class="direction-axis"></span>
+            <span>-X 反向</span>
+            <span class="dir-swatch reverse"></span>
+          </div>
+          <div class="key-foot">
+            <span><i class="micro-dash"></i>空行程 / 安全抬刀</span>
+            <span>色相由切削方向插值</span>
+          </div>
+        </section>
+      </aside>
+      <section class="workspace">
+        <div class="scene-frame" id="scene-frame">
+          <div class="scanlines" aria-hidden="true"></div>
+          <div class="scene-topline">
+            <div class="scene-badge"><span class="pulse"></span>LIVE GEOMETRY</div>
+            <div class="scene-badge muted"><span id="pass-label">PASS 09 / 09</span></div>
+            <span class="scene-spacer"></span>
+            <button class="ghost-button" id="focus-risk">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 15H4L12 3Zm0 5v5m0 3h.01"/></svg>
+              定位风险
+            </button>
+          </div>
+          <canvas id="scene" aria-label="五轴刀具路径三维视图"></canvas>
+          <div class="scene-tooltip" id="scene-tooltip" hidden></div>
+          <div class="scene-status">
+            <span class="status-pill" id="status-pill">夹具净空 +0.00 mm</span>
+            <span class="status-pill quiet"><i class="axis-line"></i>刀轴倾角 <b id="axis-tilt">0.0°</b></span>
+            <span class="status-pill quiet">路径 <b id="status-points">0</b> 点</span>
+          </div>
+          <div class="orientation-gizmo" aria-hidden="true">
+            <span class="gizmo-label">X</span><span class="gizmo-line x"></span>
+            <span class="gizmo-label">Y</span><span class="gizmo-line y"></span>
+            <span class="gizmo-label">Z</span><span class="gizmo-line z"></span>
+          </div>
+          <div class="canvas-help">ORBIT: DRAG <span>/</span> ZOOM: WHEEL</div>
+        </div>
+
+        <div class="playback-card">
+          <button class="play-button" id="play-button" aria-label="回放轨迹">
+            <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7-11-7Z"/></svg>
+            <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+          </button>
+          <div class="playback-main">
+            <div class="playback-meta">
+              <span>TOOLPATH PLAYBACK</span>
+              <strong id="progress-label">100% · 完整轨迹</strong>
+            </div>
+            <div class="timeline" id="timeline">
+              <div class="timeline-track"></div>
+              <div class="timeline-fill" id="timeline-fill"></div>
+              <div class="timeline-head" id="timeline-head"></div>
+              <div class="timeline-ticks">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+            <div class="playback-foot">
+              <span id="playback-time">00:00.0 / 00:00.0</span>
+              <span>9 PASSES · 2 GOUGE ZONES</span>
+            </div>
+          </div>
+          <button class="ghost-icon" id="export-json" title="导出检测 JSON">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+          </button>
+        </div>
+      </section>
+      <aside class="side-panel right-panel">
+        <section class="audit-block">
+          <div class="section-kicker">
+            <span class="line"></span>RISK AUDIT
+            <span class="audit-count" id="audit-count">0</span>
+          </div>
+          <div class="audit-list" id="audit-list">
+            <div class="audit-empty">正在解析几何数据…</div>
+          </div>
+        </section>
+
+        <section class="process-block">
+          <div class="section-kicker"><span class="line"></span>PROCESS SETUP</div>
+          <dl class="process-list">
+            <div><dt>刀路模式</dt><dd id="process-mode">等距精加工</dd></div>
+            <div><dt>刀具</dt><dd id="process-tool">Ø6.4 球头</dd></div>
+            <div><dt>行距</dt><dd>9.00 mm</dd></div>
+            <div><dt>刀轴倾角</dt><dd id="process-tilt">16.5°</dd></div>
+            <div><dt>夹具净空阈值</dt><dd>2.00 mm</dd></div>
+            <div><dt>轨迹采样</dt><dd id="process-samples">0 点</dd></div>
+          </dl>
+        </section>
+
+        <section class="process-seal">
+          <div class="seal-copy">
+            <span class="micro-label">VERIFICATION</span>
+            <strong>几何约束已求解</strong>
+            <p>刀具包络、夹具 AABB 与刀轴方向由 Go 标准库实时计算。</p>
+          </div>
+          <div class="seal-mark">05</div>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="bottombar">
+      <span>FIVE-AXIS TOOLPATH VALIDATOR</span>
+      <span class="footer-sep"></span>
+      <span>STDLIB / 2026</span>
+      <span class="footer-spacer"></span>
+      <span class="footer-hint">拖动旋转 · 滚轮缩放 · 空格回放</span>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
