@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>VF Monitor · 虚拟制作监视器</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">VF</span>
+      <div>
+        <p class="eyebrow">VIRTUAL PRODUCTION</p>
+        <h1>Monitor <span>/ 跟焦监视器</span></h1>
+      </div>
+    </div>
+    <div class="live-chip"><i></i> LIVE <small>23.976 FPS · 1280 × 720</small></div>
+  </header>
+
+  <main class="layout">
+    <section class="monitor-zone" aria-label="画面预览">
+      <div class="source-bar">
+        <div>
+          <span class="eyebrow">SOURCE PLATE</span>
+          <strong id="sourceLabel">BUILT-IN PLATE</strong>
+        </div>
+        <div class="source-actions">
+          <label class="small-button" for="plateInput">载入画面</label>
+          <input id="plateInput" type="file" accept="image/png,image/jpeg">
+          <button id="resetPlate" class="small-button ghost" type="button">恢复内置</button>
+        </div>
+      </div>
+
+      <div class="monitor-grid">
+        <article class="monitor-card">
+          <div class="monitor-title">
+            <span class="index">01</span>
+            <div>
+              <h2>原始画面</h2>
+              <p>CAMERA PLATE · CLEAN FEED</p>
+            </div>
+            <span class="mode-tag">RAW</span>
+          </div>
+          <div class="screen">
+            <img id="originalImage" alt="未叠加任何监视标记的原始画面">
+            <span class="screen-glint"></span>
+          </div>
+        </article>
+
+        <article class="monitor-card featured">
+          <div class="monitor-title">
+            <span class="index">02</span>
+            <div>
+              <h2>监看叠加</h2>
+              <p>FRAME · SAFE · FOCUS RULER</p>
+            </div>
+            <span class="mode-tag active">ON AIR</span>
+          </div>
+          <div class="screen">
+            <img id="monitorImage" alt="带安全框、画幅遮罩和焦点标尺的监看画面">
+            <span class="screen-glint"></span>
+          </div>
+        </article>
+      </div>
+
+      <div class="readout-strip">
+        <div><span>画幅</span><strong id="frameStat">16:9</strong></div>
+        <div><span>镜头焦距</span><strong id="focalStat">50 mm</strong></div>
+        <div><span>跟焦距离</span><strong id="focusStat">3.00 m</strong></div>
+        <div><span>安全框</span><strong id="safeStat">90 / 80</strong></div>
+        <div class="render-state"><i></i><span id="renderState">READY</span></div>
+      </div>
+    </section>
+
+    <aside class="controls" aria-label="监视器控制">
+      <div class="controls-scroll">
+        <section class="control-block">
+          <div class="control-heading"><span>01</span><h3>画幅比例</h3><small>FRAME RATIO</small></div>
+          <div id="aspectOptions" class="segmented"></div>
+          <div class="custom-ratio">
+            <label for="customAspect">自定义</label>
+            <input id="customAspect" value="2.00:1" inputmode="decimal" spellcheck="false">
+            <button id="applyAspect" type="button">应用</button>
+          </div>
+        </section>
+
+        <section class="control-block">
+          <div class="control-heading"><span>02</span><h3>镜头</h3><small>LENS</small></div>
+          <div id="lensOptions" class="lens-grid"></div>
+          <div class="focal-card">
+            <div>
+              <span>当前焦距</span>
+              <strong id="focalReadout">50<em>MM</em></strong>
+            </div>
+            <p id="lensMeta">PRIME 50 · T2.0</p>
+          </div>
+          <p class="hint">切换镜头会载入该镜头自己的焦距，不继承上一颗镜头的数值。</p>
+        </section>
+
+        <section class="control-block">
+          <div class="control-heading"><span>03</span><h3>跟焦</h3><small>FOCUS DISTANCE</small></div>
+          <div class="focus-readout">
+            <strong id="focusReadout">3.00 <em>m</em></strong>
+            <span id="dofReadout">DOF --</span>
+          </div>
+          <input id="focusRange" class="focus-range" type="range" min="0" max="1000" value="500" aria-label="跟焦距离">
+          <div class="range-labels"><span>0.3</span><span>1</span><span>3</span><span>10</span><span>∞</span></div>
+          <div id="focusPresets" class="focus-presets">
+            <button data-distance="0.35">0.35 m</button>
+            <button data-distance="1">1.00 m</button>
+            <button data-distance="3">3.00 m</button>
+            <button data-distance="10">10.0 m</button>
+            <button data-distance="inf">∞</button>
+          </div>
+        </section>
+
+        <section class="control-block">
+          <div class="control-heading"><span>04</span><h3>监看标记</h3><small>GUIDES</small></div>
+          <div class="switch-list">
+            <label><span><b>安全框</b><small>ACTION 90 / TITLE 80</small></span><input id="safeToggle" type="checkbox" checked><i></i></label>
+            <label><span><b>三分线</b><small>RULE OF THIRDS</small></span><input id="thirdsToggle" type="checkbox" checked><i></i></label>
+            <label><span><b>中心点</b><small>CENTER CROSS</small></span><input id="centerToggle" type="checkbox" checked><i></i></label>
+            <label><span><b>画幅遮罩</b><small>ASPECT MASK</small></span><input id="maskToggle" type="checkbox" checked><i></i></label>
+          </div>
+        </section>
+      </div>
+
+      <section class="export-block">
+        <div class="control-heading"><span>05</span><h3>导出截图</h3><small>PNG EXPORT</small></div>
+        <a id="exportMonitor" class="export-button primary" href="/api/export">导出监看画面 <span>PNG ↘</span></a>
+        <a id="exportOriginal" class="export-button" href="/api/export?mode=original">导出原始画面 <span>PNG ↘</span></a>
+        <p>导出包含当前画幅、镜头焦距、跟焦距离及全部监看标记。</p>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>VIRTUAL MONITOR 1.0</span>
+    <span>PURE GO · STANDARD LIBRARY RENDERER</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
