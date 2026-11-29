@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CT 正交切片联动</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; }
+    body { margin: 0; padding: 18px; background: #0b1020; color: #e8eefc; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    h1 { font-size: 20px; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 14px; }
+    .card { background: #141c2f; border: 1px solid #26344f; border-radius: 12px; padding: 12px; }
+    .card h2 { font-size: 15px; margin: 0 0 8px; display: flex; justify-content: space-between; }
+    .viewport { width: 100%; image-rendering: pixelated; cursor: crosshair; border-radius: 8px; background: #050812; }
+    .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 14px 0; }
+    label { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+    input[type="range"] { width: 170px; }
+    button { background: #2f74ff; color: white; border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+    button.secondary { background: #31405c; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #bfd0ee; }
+    .swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; }
+    .hint { color: #9eb0d0; font-size: 12px; margin-top: 8px; line-height: 1.5; }
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CT 体数据正交切片与三维剖切联动</h1>
+    <div class="legend">
+      <span><i class="swatch" style="background:#50ff78"></i>体表轮廓</span>
+      <span><i class="swatch" style="background:#00dcff"></i>密度突变</span>
+      <span><i class="swatch" style="background:#ff4024"></i>金属</span>
+      <span><i class="swatch" style="background:#cc4aff"></i>金属伪影</span>
+      <span><i class="swatch" style="background:#ffe63c"></i>共享体素坐标</span>
+    </div>
+  </header>
+
+  <section class="controls">
+    <label>窗位 <input id="level" type="range" min="-1000" max="3000" value="40"><span id="levelValue">40</span></label>
+    <label>窗宽 <input id="width" type="range" min="1" max="4000" value="1600"><span id="widthValue">1600</span></label>
+    <button id="reset" type="button">回到同一体素坐标</button>
+    <button id="softTissue" class="secondary" type="button">软组织窗</button>
+    <button id="bone" class="secondary" type="button">骨窗</button>
+  </section>
+
+  <main class="grid">
+    <section class="card"><h2>轴位 Axial <span id="axialLabel"></span></h2><img id="axial" class="viewport" alt="轴位切片"></section>
+    <section class="card"><h2>冠状位 Coronal <span id="coronalLabel"></span></h2><img id="coronal" class="viewport" alt="冠状位切片"></section>
+    <section class="card"><h2>矢状位 Sagittal <span id="sagittalLabel"></span></h2><img id="sagittal" class="viewport" alt="矢状位切片"></section>
+    <section class="card"><h2>三维剖切 3D <span id="volumeLabel"></span></h2><img id="volume3d" class="viewport" alt="三维剖切"></section>
+  </main>
+
+  <p class="hint">左键或拖动改变共享的 (x,y,z) 体素坐标；在轴位滚动调整 z，冠状位滚动调整 y，矢状位滚动调整 x。三视图十字线始终指向同一个体素，三维图中的黄色交线也是该坐标。</p>
+  <script>
+    const planes = [
+      { id: "axial", name: "axial", width: 96, height: 88 },
+      { id: "coronal", name: "coronal", width: 96, height: 72 },
+      { id: "sagittal", name: "sagittal", width: 88, height: 72 }
+    ];
+    const initialAnchor = { x: 48, y: 44, z: 36 };
+    const anchor = { ...initialAnchor };
+    const limits = { x: [0, 95], y: [0, 87], z: [0, 71] };
+    const level = document.getElementById("level");
+    const width = document.getElementById("width");
+
+    function clamp(value, [low, high]) {
+      return Math.max(low, Math.min(high, value));
+    }
+
+    function queryPath(path) {
+      const params = new URLSearchParams({
+        x: anchor.x, y: anchor.y, z: anchor.z,
+        level: level.value, width: width.value,
+        t: performance.now()
+      });
+      return `${path}?${params.toString()}`;
+    }
+
+    function refresh() {
+      planes.forEach(plane => {
+        document.getElementById(plane.id).src = queryPath(`/slice?plane=${plane.name}`);
+      });
+      document.getElementById("volume3d").src = queryPath("/volume3d");
+      document.getElementById("axialLabel").textContent = `z=${anchor.z}`;
+      document.getElementById("coronalLabel").textContent = `y=${anchor.y}`;
+      document.getElementById("sagittalLabel").textContent = `x=${anchor.x}`;
+      document.getElementById("volumeLabel").textContent = `(${anchor.x}, ${anchor.y}, ${anchor.z})`;
+      document.getElementById("levelValue").textContent = level.value;
+      document.getElementById("widthValue").textContent = width.value;
+    }
+
+    function updateFromEvent(plane, event) {
+      const rect = event.currentTarget.getBoundingClientRect();
+      const col = Math.floor((event.clientX - rect.left) / rect.width * plane.width);
+      const row = Math.floor((event.clientY - rect.top) / rect.height * plane.height);
+      if (plane.name === "axial") {
+        anchor.x = clamp(col, limits.x);
+        anchor.y = clamp(row, limits.y);
+      } else if (plane.name === "coronal") {
+        anchor.x = clamp(col, limits.x);
+        anchor.z = clamp(row, limits.z);
+      } else {
+        anchor.y = clamp(col, limits.y);
+        anchor.z = clamp(row, limits.z);
+      }
+      refresh();
+    }
+
+    planes.forEach(plane => {
+      const element = document.getElementById(plane.id);
+      let dragging = false;
+      element.addEventListener("pointerdown", event => {
+        dragging = true;
+        element.setPointerCapture(event.pointerId);
+        updateFromEvent(plane, event);
+      });
+      element.addEventListener("pointermove", event => {
+        if (dragging) updateFromEvent(plane, event);
+      });
+      element.addEventListener("pointerup", () => { dragging = false; });
+      element.addEventListener("pointercancel", () => { dragging = false; });
+      element.addEventListener("wheel", event => {
+        event.preventDefault();
+        const step = event.deltaY > 0 ? 1 : -1;
+        if (plane.name === "axial") anchor.z = clamp(anchor.z + step, limits.z);
+        if (plane.name === "coronal") anchor.y = clamp(anchor.y + step, limits.y);
+        if (plane.name === "sagittal") anchor.x = clamp(anchor.x + step, limits.x);
+        refresh();
+      }, { passive: false });
+    });
+
+    [level, width].forEach(input => input.addEventListener("input", refresh));
+    document.getElementById("reset").addEventListener("click", () => {
+      Object.assign(anchor, initialAnchor);
+      level.value = 40;
+      width.value = 1600;
+      refresh();
+    });
+    document.getElementById("softTissue").addEventListener("click", () => {
+      level.value = 40;
+      width.value = 400;
+      refresh();
+    });
+    document.getElementById("bone").addEventListener("click", () => {
+      level.value = 450;
+      width.value = 1800;
+      refresh();
+    });
+    refresh();
+  </script>
+</body>
+</html>
