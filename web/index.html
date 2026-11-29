@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d10">
+  <title>Sightfield · 传感器覆盖分析</title>
+  <link rel="stylesheet" href="/style.css">
+  <noscript>
+    <style>
+      #reportImage { opacity: 1; transform: none; }
+      .report-loading, .solving { display: none; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Sightfield 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-core"></span>
+        </span>
+        <span class="brand-copy">
+          <strong>SIGHTFIELD</strong>
+          <small>传感器覆盖分析</small>
+        </span>
+      </a>
+
+      <nav class="mode-tabs" aria-label="分析视图">
+        <button class="mode-tab is-active" type="button" data-mode="single">
+          <span>01</span>单传感器
+        </button>
+        <button class="mode-tab" type="button" data-mode="multi">
+          <span>02</span>多点布置
+        </button>
+        <button class="mode-tab" type="button" data-mode="blind">
+          <span>03</span>盲区图
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <span class="engine-status"><i></i>LIVE ENGINE</span>
+        <a class="button button-ghost" id="downloadFull" href="/api/render?view=single&full=1"
+           download="sightfield-single.png">完整报告 PNG</a>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="stage" aria-label="覆盖分析结果">
+        <div class="stage-heading">
+          <div class="heading-copy">
+            <p class="eyebrow" id="stageEyebrow">VIEW 01 / FRUSTUM</p>
+            <h1 id="stageTitle">单传感器视锥</h1>
+          </div>
+          <p class="stage-description" id="stageDescription">
+            从真实三维视锥出发，墙体在射线命中前截断覆盖。
+          </p>
+          <span class="solving" id="solving"><i></i>求解中</span>
+        </div>
+
+        <div class="report-frame">
+          <div class="report-loading" id="reportLoading">
+            <span></span>
+            <p>正在重算覆盖场</p>
+          </div>
+          <img id="reportImage"
+               src="/api/render?view=single&sensor=0&threshold=0.30"
+               alt="传感器覆盖热力图">
+        </div>
+
+        <div class="stage-footer">
+          <span>0.05 m 网格 · 2.45 m 内墙 · 有限视距</span>
+          <span id="renderMeta">正在载入场景</span>
+        </div>
+      </section>
+
+      <aside class="inspector" aria-label="场景参数">
+        <section class="control-section">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">SCENE CONTROLS</p>
+              <h2>场景控制</h2>
+            </div>
+            <button class="text-button" id="resetButton" type="button">重置</button>
+          </div>
+
+          <div class="field-block">
+            <div class="field-label-row">
+              <label>活动传感器</label>
+              <span id="sensorPosition">X 2.55 / Y 4.95</span>
+            </div>
+            <div class="sensor-picker" id="sensorPicker"></div>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="yawRange">朝向 YAW</label>
+              <output id="yawValue" for="yawRange">003°</output>
+            </div>
+            <input id="yawRange" type="range" min="0" max="360" step="1" value="3">
+            <div class="range-scale"><span>0°</span><span>180°</span><span>360°</span></div>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="pitchRange">俯仰 PITCH</label>
+              <output id="pitchValue" for="pitchRange">058°</output>
+            </div>
+            <input id="pitchRange" type="range" min="18" max="86" step="1" value="58">
+            <div class="range-scale"><span>18° 近水平</span><span>86° 近垂直</span></div>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="rangeRange">有效视距</label>
+              <output id="rangeValue" for="rangeRange">8.8 m</output>
+            </div>
+            <input id="rangeRange" type="range" min="2.5" max="12" step="0.1" value="8.8">
+            <div class="range-scale"><span>2.5 m</span><span>12 m</span></div>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head">
+              <label for="thresholdRange">需求阈值</label>
+              <output id="thresholdValue" for="thresholdRange">0.30</output>
+            </div>
+            <input id="thresholdRange" type="range" min="0.05" max="0.90" step="0.01" value="0.30">
+            <div class="range-scale"><span>宽松</span><span>严格</span></div>
+          </div>
+        </section>
+
+        <section class="metrics-section">
+          <div class="section-head compact">
+            <div>
+              <p class="section-kicker">LIVE READOUT</p>
+              <h2>实时读数</h2>
+            </div>
+            <span class="metric-badge" id="metricBadge">Q ≥ 0.30</span>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>覆盖率</span>
+              <strong id="coveredPct">--</strong>
+              <div class="metric-track"><i id="coveredBar"></i></div>
+            </article>
+            <article class="metric-card danger">
+              <span>盲区</span>
+              <strong id="blindPct">--</strong>
+              <div class="metric-track"><i id="blindBar"></i></div>
+            </article>
+          </div>
+
+          <div class="stat-row">
+            <div><span>平均质量</span><b id="meanQuality">--</b></div>
+            <div><span>重叠覆盖</span><b id="overlapPct">--</b></div>
+            <div><span>墙体损失</span><b id="wallLoss">--</b></div>
+          </div>
+        </section>
+
+        <section class="note-section">
+          <div class="note-head">
+            <span class="note-icon"></span>
+            <div>
+              <p class="section-kicker">READING THE MAP</p>
+              <h2>如何解读</h2>
+            </div>
+          </div>
+          <p>色带表示每个网格的<strong>最大有效质量</strong>，不是体积球叠加。墙体遮挡、距离衰减与离轴衰减会同时降低数值。</p>
+          <ul>
+            <li><i class="legend-dot teal"></i>青色至亮黄：覆盖质量上升</li>
+            <li><i class="legend-dot red"></i>红色斜纹：低于需求阈值</li>
+            <li><i class="legend-line"></i>白色细线：两台以上传感器重叠</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
