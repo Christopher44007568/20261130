@@ -1,0 +1,7 @@
+# Rendered animation artifacts; regenerate with `go run ./cmd/siteanim`.
+/output/
+/output_filtered/
+
+# Local binaries.
+*.exe
+siteanim
