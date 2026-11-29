@@ -1,0 +1,6 @@
+# Generated demo outputs
+output/
+
+# Local binaries
+regtool
+*.test
