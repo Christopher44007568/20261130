@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0.00 0.00 1440.00 920.00" role="img" aria-labelledby="title desc">
+<title id="title">二级齿轮减速器 · 组装前</title>
+<desc id="desc">组装前 view with 15 parts, 4 assembly axes and 15 leader labels.</desc>
+<style>
+  text { font-family: "Droid Sans Fallback", "Noto Sans SC", "IBM Plex Sans", "Segoe UI", sans-serif; }
+  .part { stroke-linejoin: round; stroke-linecap: round; }
+  .axis-line { fill: none; stroke-width: 1.25; stroke-dasharray: 7 5; stroke-linecap: round; opacity: .9; }
+  .axis-tick { stroke-width: 1.2; opacity: .9; }
+  .axis-text { font-size: 10px; font-weight: 600; letter-spacing: .08em; }
+  .axis-text-halo { font-size: 10px; font-weight: 600; letter-spacing: .08em; fill: none; stroke: #f7f8f6; stroke-width: 4px; }
+  .leader { fill: none; stroke: #34495a; stroke-width: 1.05; stroke-linecap: round; }
+  .anchor-dot { fill: #f7f8f6; stroke: #34495a; stroke-width: 1.3; }
+  .anchor-ring { fill: none; stroke: #34495a; stroke-width: .8; opacity: .45; }
+  .label-box { fill: #ffffff; stroke: #263746; stroke-width: 1.15; }
+  .label-text { font-size: 12px; font-weight: 700; fill: #18242e; text-anchor: middle; dominant-baseline: central; }
+  .label-rule { stroke: #9fb0bc; stroke-width: .8; }
+  .view-title { font-size: 18px; font-weight: 700; fill: #1c2b36; letter-spacing: .01em; }
+  .view-subtitle { font-size: 10px; font-weight: 500; fill: #607887; letter-spacing: .08em; }
+  .view-mode { font-size: 10px; font-weight: 700; fill: #607887; letter-spacing: .14em; text-anchor: end; }
+  .view-rule { stroke: #c8d2d8; stroke-width: 1; }
+</style>
+<rect x="0.00" y="0.00" width="1440.00" height="920.00" fill="#f7f8f6"/>
+<g class="parts">
+<g class="part-group" data-part-id="housing" data-part-number="1">
+<title>1 · 箱体 (housing)</title>
+<polygon class="part" data-part-id="housing" points="530.00,414.00 870.00,414.00 870.00,530.00 812.00,530.00 812.00,572.00 588.00,572.00 588.00,530.00 530.00,530.00" fill="#c9d7df" stroke="#405766" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="cover" data-part-number="2">
+<title>2 · 端盖 (cover)</title>
+<polygon class="part" data-part-id="cover" points="557.00,309.00 843.00,309.00 843.00,435.00 557.00,435.00" fill="#d9b48a" stroke="#6f5136" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="gear-out" data-part-number="4">
+<title>4 · 输出齿轮 (gear-out)</title>
+<polygon class="part" data-part-id="gear-out" points="702.00,430.00 701.48,438.76 689.06,440.77 687.35,447.92 697.54,455.31 694.05,463.36 681.69,461.00 677.65,467.14 684.69,477.57 678.66,483.94 667.85,477.49 661.95,481.88 665.00,494.09 657.15,498.02 649.21,488.26 642.16,490.36 640.85,502.88 632.13,503.88 628.00,492.00 620.66,491.56 615.15,502.88 606.61,500.84 606.79,488.26 600.05,485.34 591.00,494.09 583.67,489.25 588.15,477.49 582.80,472.44 571.31,477.57 566.08,470.52 574.31,461.00 571.01,454.42 558.46,455.31 555.96,446.90 566.94,440.77 566.10,433.46 554.00,430.00 554.52,421.24 566.94,419.23 568.65,412.08 558.46,404.69 561.95,396.64 574.31,399.00 578.35,392.86 571.31,382.43 577.34,376.06 588.15,382.51 594.05,378.12 591.00,365.91 598.85,361.98 606.79,371.74 613.84,369.64 615.15,357.12 623.87,356.12 628.00,368.00 635.34,368.44 640.85,357.12 649.39,359.16 649.21,371.74 655.95,374.66 665.00,365.91 672.33,370.75 667.85,382.51 673.20,387.56 684.69,382.43 689.92,389.48 681.69,399.00 684.99,405.58 697.54,404.69 700.04,413.10 689.06,419.23 689.90,426.54" fill="#b8c9a9" stroke="#4d6541" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="gear-in" data-part-number="7">
+<title>7 · 输入齿轮 (gear-in)</title>
+<polygon class="part" data-part-id="gear-in" points="626.00,306.00 625.40,313.90 616.41,315.68 614.45,322.01 620.85,328.56 616.88,335.42 608.01,333.12 603.49,337.98 606.42,346.66 599.87,351.11 592.87,345.19 586.70,347.61 585.57,356.70 577.73,357.87 574.00,349.50 567.39,348.99 562.43,356.70 554.86,354.35 555.13,345.19 549.39,341.87 541.58,346.66 535.78,341.25 539.99,333.12 536.26,327.64 527.15,328.56 524.26,321.18 531.59,315.68 530.61,309.12 522.00,306.00 522.60,298.10 531.59,296.32 533.55,289.99 527.15,283.44 531.12,276.58 539.99,278.88 544.51,274.02 541.58,265.34 548.13,260.89 555.13,266.81 561.30,264.39 562.43,255.30 570.27,254.13 574.00,262.50 580.61,263.01 585.57,255.30 593.14,257.65 592.87,266.81 598.61,270.13 606.42,265.34 612.22,270.75 608.01,278.88 611.74,284.36 620.85,283.44 623.74,290.82 616.41,296.32 617.39,302.88" fill="#d3b8a0" stroke="#6c4b37" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="shaft-out" data-part-number="3">
+<title>3 · 输出轴 (shaft-out)</title>
+<polygon class="part" data-part-id="shaft-out" points="490.00,413.00 508.00,413.00 516.00,406.00 884.00,406.00 892.00,413.00 910.00,413.00 910.00,447.00 892.00,447.00 884.00,454.00 516.00,454.00 508.00,447.00 490.00,447.00" fill="#8fa9b7" stroke="#2e4958" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="shaft-in" data-part-number="6">
+<title>6 · 输入轴 (shaft-in)</title>
+<polygon class="part" data-part-id="shaft-in" points="545.00,292.00 855.00,292.00 855.00,320.00 545.00,320.00" fill="#a9b9c1" stroke="#334a58" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="bearing-left" data-part-number="5">
+<title>5 · 左轴承 (bearing-left)</title>
+<polygon class="part" data-part-id="bearing-left" points="528.00,430.00 527.43,437.20 525.75,444.21 522.99,450.88 519.21,457.04 514.53,462.53 509.04,467.21 502.88,470.99 496.21,473.75 489.20,475.43 482.00,476.00 474.80,475.43 467.79,473.75 461.12,470.99 454.96,467.21 449.47,462.53 444.79,457.04 441.01,450.88 438.25,444.21 436.57,437.20 436.00,430.00 436.57,422.80 438.25,415.79 441.01,409.12 444.79,402.96 449.47,397.47 454.96,392.79 461.12,389.01 467.79,386.25 474.80,384.57 482.00,384.00 489.20,384.57 496.21,386.25 502.88,389.01 509.04,392.79 514.53,397.47 519.21,402.96 522.99,409.12 525.75,415.79 527.43,422.80" fill="#9eb7c0" stroke="#334f5e" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="bearing-right" data-part-number="5">
+<title>5 · 右轴承 (bearing-right)</title>
+<polygon class="part" data-part-id="bearing-right" points="948.00,430.00 947.43,437.20 945.75,444.21 942.99,450.88 939.21,457.04 934.53,462.53 929.04,467.21 922.88,470.99 916.21,473.75 909.20,475.43 902.00,476.00 894.80,475.43 887.79,473.75 881.12,470.99 874.96,467.21 869.47,462.53 864.79,457.04 861.01,450.88 858.25,444.21 856.57,437.20 856.00,430.00 856.57,422.80 858.25,415.79 861.01,409.12 864.79,402.96 869.47,397.47 874.96,392.79 881.12,389.01 887.79,386.25 894.80,384.57 902.00,384.00 909.20,384.57 916.21,386.25 922.88,389.01 929.04,392.79 934.53,397.47 939.21,402.96 942.99,409.12 945.75,415.79 947.43,422.80" fill="#9eb7c0" stroke="#334f5e" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="bearing-inner" data-part-number="5">
+<title>5 · 中间轴承 (bearing-inner)</title>
+<polygon class="part" data-part-id="bearing-inner" points="580.00,480.00 579.61,485.01 578.43,489.89 576.51,494.53 573.89,498.81 570.63,502.63 566.81,505.89 562.53,508.51 557.89,510.43 553.01,511.61 548.00,512.00 542.99,511.61 538.11,510.43 533.47,508.51 529.19,505.89 525.37,502.63 522.11,498.81 519.49,494.53 517.57,489.89 516.39,485.01 516.00,480.00 516.39,474.99 517.57,470.11 519.49,465.47 522.11,461.19 525.37,457.37 529.19,454.11 533.47,451.49 538.11,449.57 542.99,448.39 548.00,448.00 553.01,448.39 557.89,449.57 562.53,451.49 566.81,454.11 570.63,457.37 573.89,461.19 576.51,465.47 578.43,470.11 579.61,474.99" fill="#a9c0bb" stroke="#355a53" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="seal" data-part-number="8">
+<title>8 · 输入轴油封 (seal)</title>
+<polygon class="part" data-part-id="seal" points="841.00,272.00 867.00,272.00 867.00,340.00 841.00,340.00" fill="#c78373" stroke="#713f35" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="key" data-part-number="10">
+<title>10 · 平键 (key)</title>
+<polygon class="part" data-part-id="key" points="728.00,455.00 768.00,455.00 768.00,469.00 728.00,469.00" fill="#c8a65b" stroke="#69521f" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="bolt-nw" data-part-number="9">
+<title>9 · 端盖螺栓 A (bolt-nw)</title>
+<polygon class="part" data-part-id="bolt-nw" points="617.00,330.00 616.86,331.72 616.46,333.40 615.80,334.99 614.90,336.47 613.78,337.78 612.47,338.90 610.99,339.80 609.40,340.46 607.72,340.86 606.00,341.00 604.28,340.86 602.60,340.46 601.01,339.80 599.53,338.90 598.22,337.78 597.10,336.47 596.20,334.99 595.54,333.40 595.14,331.72 595.00,330.00 595.14,328.28 595.54,326.60 596.20,325.01 597.10,323.53 598.22,322.22 599.53,321.10 601.01,320.20 602.60,319.54 604.28,319.14 606.00,319.00 607.72,319.14 609.40,319.54 610.99,320.20 612.47,321.10 613.78,322.22 614.90,323.53 615.80,325.01 616.46,326.60 616.86,328.28" fill="#e1c55b" stroke="#725f24" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="bolt-ne" data-part-number="9">
+<title>9 · 端盖螺栓 B (bolt-ne)</title>
+<polygon class="part" data-part-id="bolt-ne" points="805.00,330.00 804.86,331.72 804.46,333.40 803.80,334.99 802.90,336.47 801.78,337.78 800.47,338.90 798.99,339.80 797.40,340.46 795.72,340.86 794.00,341.00 792.28,340.86 790.60,340.46 789.01,339.80 787.53,338.90 786.22,337.78 785.10,336.47 784.20,334.99 783.54,333.40 783.14,331.72 783.00,330.00 783.14,328.28 783.54,326.60 784.20,325.01 785.10,323.53 786.22,322.22 787.53,321.10 789.01,320.20 790.60,319.54 792.28,319.14 794.00,319.00 795.72,319.14 797.40,319.54 798.99,320.20 800.47,321.10 801.78,322.22 802.90,323.53 803.80,325.01 804.46,326.60 804.86,328.28" fill="#e1c55b" stroke="#725f24" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="bolt-sw" data-part-number="9">
+<title>9 · 端盖螺栓 C (bolt-sw)</title>
+<polygon class="part" data-part-id="bolt-sw" points="617.00,415.00 616.86,416.72 616.46,418.40 615.80,419.99 614.90,421.47 613.78,422.78 612.47,423.90 610.99,424.80 609.40,425.46 607.72,425.86 606.00,426.00 604.28,425.86 602.60,425.46 601.01,424.80 599.53,423.90 598.22,422.78 597.10,421.47 596.20,419.99 595.54,418.40 595.14,416.72 595.00,415.00 595.14,413.28 595.54,411.60 596.20,410.01 597.10,408.53 598.22,407.22 599.53,406.10 601.01,405.20 602.60,404.54 604.28,404.14 606.00,404.00 607.72,404.14 609.40,404.54 610.99,405.20 612.47,406.10 613.78,407.22 614.90,408.53 615.80,410.01 616.46,411.60 616.86,413.28" fill="#e1c55b" stroke="#725f24" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="part-group" data-part-id="bolt-se" data-part-number="9">
+<title>9 · 端盖螺栓 D (bolt-se)</title>
+<polygon class="part" data-part-id="bolt-se" points="805.00,415.00 804.86,416.72 804.46,418.40 803.80,419.99 802.90,421.47 801.78,422.78 800.47,423.90 798.99,424.80 797.40,425.46 795.72,425.86 794.00,426.00 792.28,425.86 790.60,425.46 789.01,424.80 787.53,423.90 786.22,422.78 785.10,421.47 784.20,419.99 783.54,418.40 783.14,416.72 783.00,415.00 783.14,413.28 783.54,411.60 784.20,410.01 785.10,408.53 786.22,407.22 787.53,406.10 789.01,405.20 790.60,404.54 792.28,404.14 794.00,404.00 795.72,404.14 797.40,404.54 798.99,405.20 800.47,406.10 801.78,407.22 802.90,408.53 803.80,410.01 804.46,411.60 804.86,413.28" fill="#e1c55b" stroke="#725f24" stroke-width="1.40" vector-effect="non-scaling-stroke"/>
+</g>
+</g>
+<g class="assembly-axes">
+<g class="axis" data-axis-id="axis-main">
+<line class="axis-line" x1="490.00" y1="430.00" x2="628.00" y2="430.00" stroke="#c06a43"/>
+<line class="axis-tick" x1="490.00" y1="425.50" x2="490.00" y2="434.50" stroke="#c06a43"/>
+<circle cx="490.00" cy="430.00" r="2.2" fill="#c06a43"/>
+<line class="axis-tick" x1="628.00" y1="425.50" x2="628.00" y2="434.50" stroke="#c06a43"/>
+<circle cx="628.00" cy="430.00" r="2.2" fill="#c06a43"/>
+</g>
+<g class="axis" data-axis-id="axis-bearings">
+<line class="axis-line" x1="482.00" y1="430.00" x2="902.00" y2="430.00" stroke="#4f8094"/>
+<line class="axis-tick" x1="482.00" y1="425.50" x2="482.00" y2="434.50" stroke="#4f8094"/>
+<circle cx="482.00" cy="430.00" r="2.2" fill="#4f8094"/>
+<line class="axis-tick" x1="902.00" y1="425.50" x2="902.00" y2="434.50" stroke="#4f8094"/>
+<circle cx="902.00" cy="430.00" r="2.2" fill="#4f8094"/>
+</g>
+<g class="axis" data-axis-id="axis-input">
+<line class="axis-line" x1="574.00" y1="306.00" x2="854.00" y2="306.00" stroke="#8a6d9c"/>
+<line class="axis-tick" x1="574.00" y1="301.50" x2="574.00" y2="310.50" stroke="#8a6d9c"/>
+<circle cx="574.00" cy="306.00" r="2.2" fill="#8a6d9c"/>
+<line class="axis-tick" x1="854.00" y1="301.50" x2="854.00" y2="310.50" stroke="#8a6d9c"/>
+<circle cx="854.00" cy="306.00" r="2.2" fill="#8a6d9c"/>
+</g>
+<g class="axis" data-axis-id="axis-cover">
+<line class="axis-line" x1="700.00" y1="372.00" x2="700.00" y2="490.00" stroke="#728b68"/>
+<line class="axis-tick" x1="704.50" y1="372.00" x2="695.50" y2="372.00" stroke="#728b68"/>
+<circle cx="700.00" cy="372.00" r="2.2" fill="#728b68"/>
+<line class="axis-tick" x1="704.50" y1="490.00" x2="695.50" y2="490.00" stroke="#728b68"/>
+<circle cx="700.00" cy="490.00" r="2.2" fill="#728b68"/>
+</g>
+</g>
+<g class="labels">
+<g class="label" id="label-housing" data-part-id="housing" data-part-number="1">
+<title>1 · 箱体 (housing)</title>
+<polyline class="leader" points="870.00,511.50 885.00,511.50"/>
+<circle class="anchor-ring" cx="870.00" cy="511.50" r="7"/>
+<circle class="anchor-dot" cx="870.00" cy="511.50" r="3.2"/>
+<rect class="label-box" x="885.00" y="497.50" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="904.00" y="511.50">1</text>
+</g>
+<g class="label" id="label-cover" data-part-id="cover" data-part-number="2">
+<title>2 · 端盖 (cover)</title>
+<polyline class="leader" points="557.00,372.00 542.00,372.00"/>
+<circle class="anchor-ring" cx="557.00" cy="372.00" r="7"/>
+<circle class="anchor-dot" cx="557.00" cy="372.00" r="3.2"/>
+<rect class="label-box" x="504.00" y="358.00" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="523.00" y="372.00">2</text>
+</g>
+<g class="label" id="label-shaft-out" data-part-id="shaft-out" data-part-number="3">
+<title>3 · 输出轴 (shaft-out)</title>
+<polyline class="leader" points="910.00,430.00 956.00,430.00"/>
+<circle class="anchor-ring" cx="910.00" cy="430.00" r="7"/>
+<circle class="anchor-dot" cx="910.00" cy="430.00" r="3.2"/>
+<rect class="label-box" x="956.00" y="416.00" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="975.00" y="430.00">3</text>
+</g>
+<g class="label" id="label-gear-out" data-part-id="gear-out" data-part-number="4">
+<title>4 · 输出齿轮 (gear-out)</title>
+<polyline class="leader" points="591.00,494.09 576.19,538.65"/>
+<circle class="anchor-ring" cx="591.00" cy="494.09" r="7"/>
+<circle class="anchor-dot" cx="591.00" cy="494.09" r="3.2"/>
+<rect class="label-box" x="538.19" y="538.65" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="557.19" y="552.65">4</text>
+</g>
+<g class="label" id="label-bearing-left" data-part-id="bearing-left" data-part-number="5">
+<title>5 · 左轴承 (bearing-left)</title>
+<polyline class="leader" points="482.00,476.00 482.00,491.00"/>
+<circle class="anchor-ring" cx="482.00" cy="476.00" r="7"/>
+<circle class="anchor-dot" cx="482.00" cy="476.00" r="3.2"/>
+<rect class="label-box" x="463.00" y="491.00" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="482.00" y="505.00">5</text>
+</g>
+<g class="label" id="label-bearing-right" data-part-id="bearing-right" data-part-number="5">
+<title>5 · 右轴承 (bearing-right)</title>
+<polyline class="leader" points="902.00,384.00 902.00,369.00"/>
+<circle class="anchor-ring" cx="902.00" cy="384.00" r="7"/>
+<circle class="anchor-dot" cx="902.00" cy="384.00" r="3.2"/>
+<rect class="label-box" x="883.00" y="341.00" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="902.00" y="355.00">5</text>
+</g>
+<g class="label" id="label-shaft-in" data-part-id="shaft-in" data-part-number="6">
+<title>6 · 输入轴 (shaft-in)</title>
+<polyline class="leader" points="700.00,292.00 700.00,277.00"/>
+<circle class="anchor-ring" cx="700.00" cy="292.00" r="7"/>
+<circle class="anchor-dot" cx="700.00" cy="292.00" r="3.2"/>
+<rect class="label-box" x="681.00" y="249.00" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="700.00" y="263.00">6</text>
+</g>
+<g class="label" id="label-gear-in" data-part-id="gear-in" data-part-number="7">
+<title>7 · 输入齿轮 (gear-in)</title>
+<polyline class="leader" points="522.00,306.00 507.00,306.00"/>
+<circle class="anchor-ring" cx="522.00" cy="306.00" r="7"/>
+<circle class="anchor-dot" cx="522.00" cy="306.00" r="3.2"/>
+<rect class="label-box" x="469.00" y="292.00" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="488.00" y="306.00">7</text>
+</g>
+<g class="label" id="label-bearing-inner" data-part-id="bearing-inner" data-part-number="5">
+<title>5 · 中间轴承 (bearing-inner)</title>
+<polyline class="leader" points="525.37,502.63 495.35,537.65"/>
+<circle class="anchor-ring" cx="525.37" cy="502.63" r="7"/>
+<circle class="anchor-dot" cx="525.37" cy="502.63" r="3.2"/>
+<rect class="label-box" x="457.35" y="537.65" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="476.35" y="551.65">5</text>
+</g>
+<g class="label" id="label-seal" data-part-id="seal" data-part-number="8">
+<title>8 · 输入轴油封 (seal)</title>
+<polyline class="leader" points="867.00,306.00 882.00,306.00"/>
+<circle class="anchor-ring" cx="867.00" cy="306.00" r="7"/>
+<circle class="anchor-dot" cx="867.00" cy="306.00" r="3.2"/>
+<rect class="label-box" x="882.00" y="292.00" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="901.00" y="306.00">8</text>
+</g>
+<g class="label" id="label-bolt-nw" data-part-id="bolt-nw" data-part-number="9">
+<title>9 · 端盖螺栓 A (bolt-nw)</title>
+<polyline class="leader" points="595.40,332.84 488.86,352.48"/>
+<circle class="anchor-ring" cx="595.40" cy="332.84" r="7"/>
+<circle class="anchor-dot" cx="595.40" cy="332.84" r="3.2"/>
+<rect class="label-box" x="450.86" y="352.48" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="469.86" y="366.48">9</text>
+</g>
+<g class="label" id="label-bolt-ne" data-part-id="bolt-ne" data-part-number="9">
+<title>9 · 端盖螺栓 B (bolt-ne)</title>
+<polyline class="leader" points="804.60,332.84 941.09,360.50"/>
+<circle class="anchor-ring" cx="804.60" cy="332.84" r="7"/>
+<circle class="anchor-dot" cx="804.60" cy="332.84" r="3.2"/>
+<rect class="label-box" x="941.09" y="360.50" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="960.09" y="374.50">9</text>
+</g>
+<g class="label" id="label-bolt-sw" data-part-id="bolt-sw" data-part-number="9">
+<title>9 · 端盖螺栓 C (bolt-sw)</title>
+<polyline class="leader" points="608.84,404.40 646.63,206.44"/>
+<circle class="anchor-ring" cx="608.84" cy="404.40" r="7"/>
+<circle class="anchor-dot" cx="608.84" cy="404.40" r="3.2"/>
+<rect class="label-box" x="646.63" y="178.44" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="665.63" y="192.44">9</text>
+</g>
+<g class="label" id="label-bolt-se" data-part-id="bolt-se" data-part-number="9">
+<title>9 · 端盖螺栓 D (bolt-se)</title>
+<polyline class="leader" points="791.16,404.40 769.41,266.33"/>
+<circle class="anchor-ring" cx="791.16" cy="404.40" r="7"/>
+<circle class="anchor-dot" cx="791.16" cy="404.40" r="3.2"/>
+<rect class="label-box" x="731.41" y="238.33" width="38.00" height="28.00" rx="6"/>
+<text class="label-text" x="750.41" y="252.33">9</text>
+</g>
+<g class="label" id="label-key" data-part-id="key" data-part-number="10">
+<title>10 · 平键 (key)</title>
+<polyline class="leader" points="748.00,469.00 748.00,577.00"/>
+<circle class="anchor-ring" cx="748.00" cy="469.00" r="7"/>
+<circle class="anchor-dot" cx="748.00" cy="469.00" r="3.2"/>
+<rect class="label-box" x="728.50" y="577.00" width="39.00" height="28.00" rx="6"/>
+<text class="label-text" x="748.00" y="591.00">10</text>
+</g>
+</g>
+<text class="view-title" x="22.00" y="30.00">TWO-STAGE GEARBOX</text>
+<text class="view-subtitle" x="22.00" y="44.00">二级齿轮减速器</text>
+<text class="view-mode" x="1418.00" y="30.00">ASSEMBLED / 组装前</text>
+<line class="view-rule" x1="22.00" y1="56.00" x2="1418.00" y2="56.00"/>
+</svg>

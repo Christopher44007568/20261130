@@ -1,0 +1,262 @@
+{
+  "title": "二级齿轮减速器",
+  "title_en": "TWO-STAGE GEARBOX",
+  "width": 1440,
+  "height": 920,
+  "background": "#f7f8f6",
+  "detail": {
+    "center": { "x": 350, "y": 420 },
+    "width": 520,
+    "height": 390,
+    "parts": ["bearing-left", "gear-out", "gear-in", "bearing-inner"]
+  },
+  "parts": [
+    {
+      "id": "housing",
+      "number": "1",
+      "name": "箱体",
+      "center": { "x": 700, "y": 490 },
+      "axis": { "x": 0, "y": 1 },
+      "explode": 165,
+      "z": 0,
+      "shape": {
+        "kind": "polygon",
+        "fill": "#c9d7df",
+        "stroke": "#405766",
+        "points": [
+          { "x": -170, "y": -76 }, { "x": 170, "y": -76 },
+          { "x": 170, "y": 40 }, { "x": 112, "y": 40 },
+          { "x": 112, "y": 82 }, { "x": -112, "y": 82 },
+          { "x": -112, "y": 40 }, { "x": -170, "y": 40 }
+        ]
+      }
+    },
+    {
+      "id": "cover",
+      "number": "2",
+      "name": "端盖",
+      "center": { "x": 700, "y": 372 },
+      "axis": { "x": 0, "y": -1 },
+      "explode": 172,
+      "z": 2,
+      "shape": {
+        "kind": "rect", "width": 286, "height": 126,
+        "fill": "#d9b48a", "stroke": "#6f5136"
+      }
+    },
+    {
+      "id": "shaft-out",
+      "number": "3",
+      "name": "输出轴",
+      "center": { "x": 700, "y": 430 },
+      "axis": { "x": 1, "y": 0 },
+      "explode": 264,
+      "z": 4,
+      "shape": {
+        "kind": "polygon",
+        "fill": "#8fa9b7",
+        "stroke": "#2e4958",
+        "points": [
+          { "x": -210, "y": -17 }, { "x": -192, "y": -17 },
+          { "x": -184, "y": -24 }, { "x": 184, "y": -24 },
+          { "x": 192, "y": -17 }, { "x": 210, "y": -17 },
+          { "x": 210, "y": 17 }, { "x": 192, "y": 17 },
+          { "x": 184, "y": 24 }, { "x": -184, "y": 24 },
+          { "x": -192, "y": 17 }, { "x": -210, "y": 17 }
+        ]
+      }
+    },
+    {
+      "id": "gear-out",
+      "number": "4",
+      "name": "输出齿轮",
+      "center": { "x": 628, "y": 430 },
+      "axis": { "x": -1, "y": 0 },
+      "explode": 226,
+      "z": 3,
+      "shape": {
+        "kind": "gear", "radius": 74, "teeth": 18, "tooth_depth": 12,
+        "fill": "#b8c9a9", "stroke": "#4d6541"
+      }
+    },
+    {
+      "id": "bearing-left",
+      "number": "5",
+      "name": "左轴承",
+      "center": { "x": 482, "y": 430 },
+      "axis": { "x": -1, "y": 0 },
+      "explode": 316,
+      "z": 5,
+      "shape": {
+        "kind": "circle", "radius": 46,
+        "fill": "#9eb7c0", "stroke": "#334f5e"
+      }
+    },
+    {
+      "id": "bearing-right",
+      "number": "5",
+      "name": "右轴承",
+      "center": { "x": 902, "y": 430 },
+      "axis": { "x": 1, "y": 0 },
+      "explode": 324,
+      "z": 5,
+      "shape": {
+        "kind": "circle", "radius": 46,
+        "fill": "#9eb7c0", "stroke": "#334f5e"
+      }
+    },
+    {
+      "id": "shaft-in",
+      "number": "6",
+      "name": "输入轴",
+      "center": { "x": 700, "y": 306 },
+      "axis": { "x": 1, "y": 0 },
+      "explode": 92,
+      "z": 4,
+      "shape": {
+        "kind": "rect", "width": 310, "height": 28,
+        "fill": "#a9b9c1", "stroke": "#334a58"
+      }
+    },
+    {
+      "id": "gear-in",
+      "number": "7",
+      "name": "输入齿轮",
+      "center": { "x": 574, "y": 306 },
+      "axis": { "x": -1, "y": 0 },
+      "explode": 126,
+      "z": 3,
+      "shape": {
+        "kind": "gear", "radius": 52, "teeth": 14, "tooth_depth": 8.5,
+        "fill": "#d3b8a0", "stroke": "#6c4b37"
+      }
+    },
+    {
+      "id": "bearing-inner",
+      "number": "5",
+      "name": "中间轴承",
+      "center": { "x": 548, "y": 480 },
+      "axis": { "x": -0.4, "y": 1 },
+      "explode": 110,
+      "z": 5,
+      "shape": {
+        "kind": "circle", "radius": 32,
+        "fill": "#a9c0bb", "stroke": "#355a53"
+      }
+    },
+    {
+      "id": "seal",
+      "number": "8",
+      "name": "输入轴油封",
+      "center": { "x": 854, "y": 306 },
+      "axis": { "x": 1, "y": 0 },
+      "explode": 150,
+      "z": 6,
+      "shape": {
+        "kind": "rect", "width": 26, "height": 68,
+        "fill": "#c78373", "stroke": "#713f35"
+      }
+    },
+    {
+      "id": "bolt-nw",
+      "number": "9",
+      "name": "端盖螺栓 A",
+      "center": { "x": 606, "y": 330 },
+      "axis": { "x": -1, "y": -1 },
+      "explode": 150,
+      "z": 7,
+      "shape": {
+        "kind": "circle", "radius": 11,
+        "fill": "#e1c55b", "stroke": "#725f24"
+      }
+    },
+    {
+      "id": "bolt-ne",
+      "number": "9",
+      "name": "端盖螺栓 B",
+      "center": { "x": 794, "y": 330 },
+      "axis": { "x": 1, "y": -1 },
+      "explode": 150,
+      "z": 7,
+      "shape": {
+        "kind": "circle", "radius": 11,
+        "fill": "#e1c55b", "stroke": "#725f24"
+      }
+    },
+    {
+      "id": "bolt-sw",
+      "number": "9",
+      "name": "端盖螺栓 C",
+      "center": { "x": 606, "y": 415 },
+      "axis": { "x": -0.6, "y": -0.8 },
+      "explode": 175,
+      "z": 7,
+      "shape": {
+        "kind": "circle", "radius": 11,
+        "fill": "#e1c55b", "stroke": "#725f24"
+      }
+    },
+    {
+      "id": "bolt-se",
+      "number": "9",
+      "name": "端盖螺栓 D",
+      "center": { "x": 794, "y": 415 },
+      "axis": { "x": 0.6, "y": -0.8 },
+      "explode": 175,
+      "z": 7,
+      "shape": {
+        "kind": "circle", "radius": 11,
+        "fill": "#e1c55b", "stroke": "#725f24"
+      }
+    },
+    {
+      "id": "key",
+      "number": "10",
+      "name": "平键",
+      "center": { "x": 748, "y": 462 },
+      "axis": { "x": 0.2, "y": 1 },
+      "explode": 110,
+      "z": 6,
+      "shape": {
+        "kind": "polygon",
+        "fill": "#c8a65b",
+        "stroke": "#69521f",
+        "points": [
+          { "x": -20, "y": -7 }, { "x": 20, "y": -7 },
+          { "x": 20, "y": 7 }, { "x": -20, "y": 7 }
+        ]
+      }
+    }
+  ],
+  "axes": [
+    {
+      "id": "axis-main",
+      "label": "A-A",
+      "from_part": "shaft-out",
+      "to_part": "gear-out",
+      "from_local": { "x": -210, "y": 0 },
+      "color": "#c06a43"
+    },
+    {
+      "id": "axis-bearings",
+      "label": "B-B",
+      "from_part": "bearing-left",
+      "to_part": "bearing-right",
+      "color": "#4f8094"
+    },
+    {
+      "id": "axis-input",
+      "label": "C-C",
+      "from_part": "gear-in",
+      "to_part": "seal",
+      "color": "#8a6d9c"
+    },
+    {
+      "id": "axis-cover",
+      "label": "D-D",
+      "from_part": "cover",
+      "to_part": "housing",
+      "color": "#728b68"
+    }
+  ]
+}
