@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>SliceFlow · MRI 相邻切片校正</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <div class="brand-line"><h1>SliceFlow</h1><span class="version">v1.0</span></div>
+          <p>相邻切片曝光归一 · 卷帘预览</p>
+        </div>
+      </div>
+      <div class="series-title">
+        <span class="eyebrow">SERIES</span>
+        <strong id="seriesTitle">正在读取序列…</strong>
+      </div>
+      <div class="header-actions">
+        <div class="status-chip" id="sourceChip"><i></i><span>加载中</span></div>
+        <button class="icon-button" id="aboutButton" type="button" aria-label="算法说明">?</button>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <aside class="panel stack-panel" aria-label="原始序列缩略图">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">SOURCE STACK</span>
+            <h2>原始序列</h2>
+          </div>
+          <span class="counter" id="sliceCounter">-- / --</span>
+        </div>
+        <div class="stack-meta">
+          <span id="stackGeometry">-- × -- · -- mm</span>
+          <span>编号与 z 位置同步</span>
+        </div>
+        <div class="thumb-viewport" id="thumbViewport">
+          <div class="thumb-list" id="thumbList"></div>
+        </div>
+        <div class="exposure-card">
+          <div class="exposure-title">
+            <span>逐层曝光增益</span>
+            <span id="gainRange">--</span>
+          </div>
+          <svg class="gain-chart" id="gainChart" viewBox="0 0 240 44" role="img" aria-label="逐层曝光增益曲线"></svg>
+          <p>校正增益由体部中位数与 IQR 估计，不使用全图均值。</p>
+        </div>
+      </aside>
+
+      <section class="panel viewer-panel" aria-label="校正序列">
+        <div class="panel-heading viewer-heading">
+          <div>
+            <span class="eyebrow">NORMALIZED CINE</span>
+            <h2>校正序列</h2>
+          </div>
+          <div class="viewer-badges">
+            <span class="badge stable"><i></i>共享组织窗</span>
+            <span class="badge" id="interpBadge">相邻插值</span>
+          </div>
+        </div>
+
+        <div class="viewer-shell">
+          <div class="viewer" id="viewer" tabindex="0">
+            <div class="scan-glow" aria-hidden="true"></div>
+            <img id="correctedImage" class="scan-image" alt="校正后的 MRI 切片">
+            <div class="scan-grid" aria-hidden="true"></div>
+            <div class="corner tl" aria-hidden="true"></div>
+            <div class="corner tr" aria-hidden="true"></div>
+            <div class="corner bl" aria-hidden="true"></div>
+            <div class="corner br" aria-hidden="true"></div>
+            <div class="scan-label top-left">
+              <span class="live-dot"></span>
+              <span>AXIAL · T1</span>
+            </div>
+            <div class="scan-label top-right" id="interpLabel">2 层混合 0%</div>
+            <div class="scan-caption">
+              <div>
+                <span class="caption-kicker">SLICE POSITION</span>
+                <strong id="sliceLabel">--</strong>
+              </div>
+              <div class="caption-right">
+                <span id="zLabel">z = -- mm</span>
+                <small>滚轮 / 方向键卷帘</small>
+              </div>
+            </div>
+            <button class="nav-arrow prev" id="prevButton" type="button" aria-label="上一层">‹</button>
+            <button class="nav-arrow next" id="nextButton" type="button" aria-label="下一层">›</button>
+            <div class="load-shimmer" id="loadShimmer"></div>
+          </div>
+        </div>
+
+        <div class="cine-toolbar">
+          <button class="play-button" id="playButton" type="button" aria-label="播放卷帘">
+            <span class="play-icon" id="playIcon"></span>
+            <span id="playText">播放</span>
+          </button>
+          <div class="cine-slider-wrap">
+            <div class="range-labels"><span id="zMinLabel">--</span><span id="zMaxLabel">--</span></div>
+            <input type="range" id="positionSlider" min="0" max="1000" value="0" step="1" aria-label="切片位置">
+          </div>
+          <div class="cine-readout">
+            <span>当前位置</span>
+            <strong id="positionReadout">--</strong>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel error-panel" aria-label="误差图">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">CORRECTION RESIDUAL</span>
+            <h2>误差图</h2>
+          </div>
+          <span class="badge live">LIVE</span>
+        </div>
+        <div class="error-viewer">
+          <img id="errorImage" class="scan-image" alt="逐像素校正误差热图">
+          <div class="error-legend">
+            <span class="legend-bar"></span>
+            <div class="legend-labels"><span>0</span><span id="errorScaleLabel">≥ --</span></div>
+          </div>
+        </div>
+        <div class="metrics">
+          <div class="metric">
+            <span>当前平均误差</span>
+            <strong id="meanError">--</strong>
+          </div>
+          <div class="metric">
+            <span>序列平均误差</span>
+            <strong id="seriesMeanError">--</strong>
+          </div>
+          <div class="metric">
+            <span>最大校正残差</span>
+            <strong id="maxError">--</strong>
+          </div>
+        </div>
+        <div class="window-card">
+          <div class="window-title"><span>组织窗映射</span><span id="windowRange">--</span></div>
+          <div class="window-track">
+            <span class="window-bg"></span>
+            <span class="window-low"></span>
+            <span class="window-mid"></span>
+            <span class="window-high"></span>
+          </div>
+          <div class="window-ticks"><span>背景</span><span>软组织</span><span>高信号</span></div>
+          <p>病灶信号保留在独立的上端映射区间；相邻层共用一个窗。</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="timeline-bar">
+      <div class="timeline-info">
+        <span class="eyebrow">SLICE INDEX</span>
+        <span id="timelineStatus">等待序列数据</span>
+      </div>
+      <div class="tick-track" id="tickTrack" aria-hidden="true"></div>
+      <div class="shortcut-hint"><kbd>←</kbd><kbd>→</kbd><span>逐层</span><kbd>Space</kbd><span>播放</span></div>
+    </footer>
+  </div>
+
+  <dialog id="aboutDialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <div>
+          <span class="eyebrow">PIPELINE</span>
+          <h2>校正链路</h2>
+        </div>
+        <button class="icon-button" value="close" aria-label="关闭">×</button>
+      </div>
+      <ol class="pipeline">
+        <li><b>稳健曝光估计</b><span>Otsu 体部掩膜 + 背景分位点 + 体部中位数/IQR；小病灶不会改变中位数。</span></li>
+        <li><b>切片归一化</b><span>以全序列稳健背景与中位数作双锚点进行仿射校正，增益限制在安全区间。</span></li>
+        <li><b>组织窗映射</b><span>背景 / 低组织 / 中组织 / 高信号四段单调映射，全序列共享窗参数。</span></li>
+        <li><b>相邻插值</b><span>仅在物理 z 位置相邻的两层间进行线性混合，高信号结构附加亮度下限。</span></li>
+        <li><b>误差图</b><span>显示归一化前后逐像素绝对残差，并叠加插值不确定性。</span></li>
+      </ol>
+      <p class="dialog-note">切片号严格绑定 z 坐标；拖动或卷帘不会改变层序。实现仅使用 Go 标准库。</p>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
