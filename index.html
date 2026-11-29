@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111512">
+  <title>{{.Title}} · 预演镜头对照</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <svg class="svg-library" aria-hidden="true">
+    <defs>
+      <linearGradient id="board-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d9d2c3"/>
+        <stop offset="1" stop-color="#eee9dd"/>
+      </linearGradient>
+      <linearGradient id="previz-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1c2b2a"/>
+        <stop offset=".6" stop-color="#263b38"/>
+        <stop offset="1" stop-color="#50635b"/>
+      </linearGradient>
+      <radialGradient id="fog-wash" cx=".56" cy=".62" r=".58">
+        <stop offset="0" stop-color="#f6f1e4" stop-opacity=".72"/>
+        <stop offset=".6" stop-color="#f6f1e4" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#f6f1e4" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="map-paper" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f0eee5"/>
+        <stop offset="1" stop-color="#deddd5"/>
+      </linearGradient>
+      <pattern id="map-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+        <path d="M20 0H0V20" fill="none" stroke="#5d675f" stroke-opacity=".13" stroke-width=".8"/>
+      </pattern>
+      <pattern id="occlusion-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="#ff6a45" fill-opacity=".12"/>
+        <path d="M0 0V8" stroke="#ff6a45" stroke-opacity=".55" stroke-width="2.5"/>
+      </pattern>
+      <marker id="arrow-accent" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M1 1L11 6L1 11V1Z" fill="#ff6747"/>
+      </marker>
+      <marker id="arrow-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M1 1L11 6L1 11V1Z" fill="#1a201c"/>
+      </marker>
+      <marker id="arrow-light" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M1 1L11 6L1 11V1Z" fill="#dbe8df"/>
+      </marker>
+      <symbol id="actor-silhouette" viewBox="0 0 60 140">
+        <path d="M29 1c8 0 14 7 14 16s-6 16-14 16-14-7-14-16S21 1 29 1Z"/>
+        <path d="M18 32c8-4 15-4 23 0l5 39-8 15-2 52H19L16 86 8 72l4-35 6-5Z"/>
+        <path d="M21 48h17l-2 42H23l-2-42Z" class="actor-inner"/>
+        <path d="M20 132h10l1 8H13l2-6 5-2Zm13 0h10l4 6 1 2H34l-1-8Z"/>
+      </symbol>
+      <symbol id="camera-mark" viewBox="0 0 28 20">
+        <path d="M23 5h-7l-2-3H5a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h16a4 4 0 0 0 4-4V9a4 4 0 0 0-2-4Zm-9 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="app" id="previzApp" data-selected="S01">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Kino Previz 首页">
+        <span class="brand-mark"><span></span><span></span></span>
+        <span class="brand-copy"><strong>KINO</strong><small>PREVIZ ROOM</small></span>
+      </a>
+      <div class="project-crumbs" aria-label="当前位置">
+        <span>雾港 / MIST HARBOR</span>
+        <i>/</i>
+        <span>SCENE 12</span>
+        <i>/</i>
+        <strong>镜头对照</strong>
+      </div>
+      <div class="topbar-actions">
+        <span class="sync-state"><i></i>{{.SyncStatus}}</span>
+        <button class="icon-button" type="button" aria-label="更多选项" title="更多选项">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+        </button>
+        <button class="export-button" type="button" id="exportButton">
+          <span>导出对照表</span>
+          <svg viewBox="0 0 20 20"><path d="M10 2v10m0 0 4-4m-4 4L6 8M3 14v3h14v-3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="scene-head">
+      <div class="scene-title">
+        <div class="eyebrow"><span class="scene-chip">{{.ID}}</span><span>{{.ShootDay}} · {{.Location}}</span><span class="revision">{{.Revision}}</span></div>
+        <h1>{{.Title}}</h1>
+        <p>分镜板、预演帧与最终机位的逐镜对照。遮挡关系与运动方向保持同一条镜号链。</p>
+      </div>
+      <dl class="scene-meta">
+        <div><dt>导演</dt><dd>{{.Director}}</dd></div>
+        <div><dt>摄影</dt><dd>{{.DOP}}</dd></div>
+        <div><dt>总时长</dt><dd>{{.TotalTime}}</dd></div>
+        <div class="progress-meta"><dt>预演状态</dt><dd><span class="progress-ring">6/6</span>已锁定</dd></div>
+      </dl>
+    </section>
+
+    <section class="motion-strip" aria-label="运动连续性">
+      <div class="motion-heading">
+        <span class="section-kicker">MOTION AXIS</span>
+        <strong>运动连续性</strong>
+        <small>从左至右逐镜检查入画 / 出画方向</small>
+      </div>
+      <div class="motion-track">
+        {{range $index, $tick := .MotionTicks}}
+        <button class="motion-stop tone-{{$tick.Tone}}" type="button" data-jump="{{$tick.Code}}" aria-label="跳转到 {{$tick.Code}} {{$tick.Direction}}">
+          <span class="motion-code">{{$tick.Code}}</span>
+          <span class="motion-glyph">{{$tick.Glyph}}</span>
+          <span class="motion-name">{{$tick.Direction}}<small>{{$tick.Detail}}</small></span>
+        </button>
+        {{if lt $index 5}}<span class="motion-link" aria-hidden="true"><i></i></span>{{end}}
+        {{end}}
+      </div>
+    </section>
+
+    <main class="workspace">
+      <div class="workspace-head">
+        <div>
+          <span class="section-kicker">SHOT BY SHOT</span>
+          <h2>逐镜对照 <span>06 SHOTS</span></h2>
+        </div>
+        <div class="legend" aria-label="图例">
+          <span><i class="legend-dot legend-cast"></i>角色</span>
+          <span><i class="legend-line legend-occlusion"></i>遮挡区域</span>
+          <span><i class="legend-line legend-motion"></i>运动轨迹</span>
+        </div>
+        <div class="view-controls">
+          <button class="toggle-button is-active" type="button" data-toggle="occlusion" aria-pressed="true">
+            <span class="toggle-icon toggle-occlusion"></span>遮挡
+          </button>
+          <button class="toggle-button is-active" type="button" data-toggle="motion" aria-pressed="true">
+            <span class="toggle-icon toggle-motion"></span>轨迹
+          </button>
+          <button class="compact-button" type="button" id="previousShot" aria-label="上一镜">
+            <svg viewBox="0 0 20 20"><path d="m12 5-5 5 5 5"/></svg>
+          </button>
+          <button class="compact-button" type="button" id="nextShot" aria-label="下一镜">
+            <svg viewBox="0 0 20 20"><path d="m8 5 5 5-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="shot-scroll" id="shotScroll">
+        <div class="shot-table" role="table" aria-label="镜头逐镜对照表">
+          <div class="column-head" role="row">
+            <div class="rail-head" role="columnheader"><span>镜号</span><small>SCENE 12</small></div>
+            <div class="column-label" role="columnheader">
+              <span class="column-index">01</span>
+              <span><strong>分镜板</strong><small>STORYBOARD</small></span>
+              <i>构图 / 调度</i>
+            </div>
+            <div class="column-label" role="columnheader">
+              <span class="column-index">02</span>
+              <span><strong>预演帧</strong><small>PREVIZ FRAME</small></span>
+              <i>遮挡 / 焦距</i>
+            </div>
+            <div class="column-label" role="columnheader">
+              <span class="column-index">03</span>
+              <span><strong>最终机位</strong><small>FINAL CAMERA</small></span>
+              <i>路径 / 视锥</i>
+            </div>
+          </div>
+
+          {{range .Shots}}
+          <article class="shot-row {{if eq .Number 1}}is-selected{{end}}" role="row" tabindex="0" data-shot="{{.Code}}" aria-label="镜头 {{.Code}} {{.Title}}">
+            <div class="shot-rail" role="rowheader">
+              <span class="rail-topline">SHOT</span>
+              <strong>{{.Code}}</strong>
+              <span class="rail-duration">{{.Duration}}</span>
+              <span class="rail-divider"></span>
+              <span class="rail-direction" aria-label="运动方向">{{.MoveGlyph}} {{.Direction}}</span>
+              <span class="continuity-tag tone-{{.ContinuityTone}}">{{.Continuity}}</span>
+            </div>
+            <div class="shot-cell" role="cell">{{template "boardCell" .}}</div>
+            <div class="shot-cell" role="cell">{{template "previzCell" .}}</div>
+            <div class="shot-cell" role="cell">{{template "finalCell" .}}</div>
+          </article>
+          {{end}}
+        </div>
+      </div>
+
+      <section class="continuity-readout" aria-label="轴向连续读解">
+        <div class="readout-title">
+          <span class="section-kicker">AXIS CHECK</span>
+          <strong>前后镜头方向读解</strong>
+        </div>
+        <div class="readout-flow">
+          <span class="flow-node">S01 <i>← / →</i></span>
+          <span class="flow-line"><b></b><small>同轴</small></span>
+          <span class="flow-node">S02 <i>→ / →</i></span>
+          <span class="flow-line turn"><b></b><small>+42°</small></span>
+          <span class="flow-node">S03 <i>→ / ↑</i></span>
+          <span class="flow-line"><b></b><small>延续</small></span>
+          <span class="flow-node">S04 <i>↑ / ↑</i></span>
+          <span class="flow-line reverse"><b></b><small>反向</small></span>
+          <span class="flow-node">S05 <i>↑ / ←</i></span>
+          <span class="flow-line"><b></b><small>收束</small></span>
+          <span class="flow-node">S06 <i>← / ←</i></span>
+        </div>
+        <p>橙色节点表示轴向改变；轨迹叠加层与镜头卡共用镜号，不随列宽或滚动偏移。</p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>KINO PREVIZ / CLIENT REVIEW</span>
+      <span><i></i>LIVE SYNC · {{.Revision}}</span>
+      <span>全部帧由镜头数据生成</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
+{{define "boardCell"}}
+<div class="shot-frame board-frame guide-{{.FrameGuide}}" data-code="{{.Code}}">
+  <div class="frame-badge"><span>{{.Code}}</span>STORYBOARD</div>
+  <div class="frame-lens">{{.Lens}} · {{.Camera}}</div>
+  <svg class="scene-svg" viewBox="0 0 480 270" role="img" aria-label="{{.Code}} 分镜板：{{.Description}}">
+    <rect width="480" height="270" fill="url(#board-sky)"/>
+    <circle cx="320" cy="152" r="174" fill="url(#fog-wash)"/>
+    <path d="M0 119c60-11 114-7 158 1 56 10 105 7 156-4 54-11 106-8 166 3" fill="none" stroke="#7c7a70" stroke-opacity=".3" stroke-width="1.2"/>
+    <g class="board-set" fill="none" stroke="#464943" stroke-width="1.5">
+      <path d="M18 153V93l81-18 91 17v61" fill="#b9b2a4" fill-opacity=".8"/>
+      <path d="m18 93 81-18 91 17M56 92v61m33-67v67m31-62v62" stroke-opacity=".42"/>
+      <path d="M36 111h26v20H36zm45 0h26v20H81zm46 0h26v20h-26zm45 0h26v20h-26z" fill="#5f625a" stroke="none" opacity=".72"/>
+      <path d="M345 155V54m0 17 38-13m-38 36 43 9m-43-9-36-14m36 52 38 10" stroke-width="2"/>
+      <path d="M373 95v44m0 0h35m-35 0-31 14M382 58l25-13m-25 13 31 6" stroke-opacity=".75"/>
+      <path d="M0 154h480M0 176h480M0 204h480" stroke-opacity=".18"/>
+      <path d="M0 153h480v117H0z" fill="#c8bfaf" fill-opacity=".32" stroke="none"/>
+      <path d="M26 234 480 194m-454 63 454-37" stroke-opacity=".26"/>
+      <path d="M343 172h34v65h-34z" fill="#7f7d72" fill-opacity=".62"/>
+      <path d="M343 172h34m-30 10h26m-26 15h26" stroke-opacity=".55"/>
+      <path d="M383 205c34 8 65 17 97 31" stroke-opacity=".4"/>
+    </g>
+    {{range .BoardActors}}
+    <g class="board-actor {{if .Key}}is-key{{end}} {{if .Back}}is-back{{end}}">
+      <use href="#actor-silhouette" x="{{.X}}" y="{{.Y}}" width="{{.W}}" height="{{.H}}"/>
+      <g class="actor-tag" transform="translate({{.X}} {{.Y}})">
+        <circle cx="0" cy="-11" r="8"/>
+        <text x="0" y="-8.5" text-anchor="middle">{{.Label}}</text>
+      </g>
+    </g>
+    {{end}}
+    <path d="M14 248c96-7 190-10 292-25" fill="none" stroke="#f4ece0" stroke-opacity=".62" stroke-width="18" stroke-linecap="round"/>
+    <path d="M401 209c19 4 34 10 52 17" fill="none" stroke="#f4ece0" stroke-opacity=".35" stroke-width="24" stroke-linecap="round"/>
+    <g class="motion-overlay overlay-motion">
+      <path class="frame-path" d="{{.FramePathD}}" fill="none" stroke="#f45e3c" stroke-width="2.4" stroke-dasharray="5 6" marker-end="url(#arrow-accent)"/>
+      <g class="frame-path-label" transform="translate({{.FrameLabelX}} {{.FrameLabelY}})">
+        <rect x="0" y="-15" width="143" height="20" rx="3"/>
+        <text x="8" y="-1">{{.FrameLabel}}</text>
+      </g>
+    </g>
+    <path d="M8 260h464" stroke="#4a4c45" stroke-opacity=".15"/>
+  </svg>
+  <span class="frame-grain"></span>
+  <span class="frame-corner corner-tl"></span>
+  <span class="frame-corner corner-br"></span>
+</div>
+<div class="cell-caption">
+  <span><strong>{{.Title}}</strong><small>{{.English}}</small></span>
+  <span class="caption-spec">{{.MoveGlyph}} {{.Movement}}</span>
+</div>
+{{end}}
+
+{{define "previzCell"}}
+<div class="shot-frame previz-frame guide-{{.FrameGuide}}" data-code="{{.Code}}">
+  <div class="frame-badge is-light"><span>{{.Code}}</span>PREVIZ</div>
+  <div class="frame-lens">{{.Lens}} · T2.8</div>
+  <span class="previz-timecode">{{.Timecode}}</span>
+  <svg class="scene-svg" viewBox="0 0 480 270" role="img" aria-label="{{.Code}} 预演帧：{{.OcclusionDetail}}">
+    <rect width="480" height="270" fill="url(#previz-sky)"/>
+    <circle cx="312" cy="158" r="188" fill="url(#fog-wash)" opacity=".35"/>
+    <g class="previz-set">
+      <path d="M0 149h480v121H0z" fill="#172322"/>
+      <path d="M18 151V93l81-18 91 17v59z" fill="#263734" stroke="#75847c" stroke-width="1"/>
+      <path d="m18 93 81-18 91 17M55 93v58m34-65v65m31-60v60" fill="none" stroke="#75847c" stroke-opacity=".48"/>
+      <path d="M36 112h26v20H36zm45 0h26v20H81zm46 0h26v20h-26zm45 0h26v20h-26z" fill="#d6a75c" opacity=".8"/>
+      <path d="M345 153V54m0 17 38-13m-38 36 43 9m-43-9-36-14m36 52 38 10" fill="none" stroke="#91a29a" stroke-width="2"/>
+      <path d="M373 94v45m0 0h35m-35 0-31 14M382 58l25-13m-25 13 31 6" fill="none" stroke="#91a29a" stroke-opacity=".68"/>
+      <path d="M0 156h480M22 231 480 192" fill="none" stroke="#92a39a" stroke-opacity=".28"/>
+      <path d="M343 172h34v65h-34z" fill="#45534d" stroke="#91a29a" stroke-opacity=".5"/>
+      <path d="M383 205c34 8 65 17 97 31" fill="none" stroke="#9aaba0" stroke-opacity=".36"/>
+      <path d="M8 252c112-6 216-12 310-30" fill="none" stroke="#d5dfd7" stroke-opacity=".12" stroke-width="28"/>
+    </g>
+    {{range .BoardActors}}
+    <g class="previz-actor {{if .Key}}is-key{{end}} {{if .Back}}is-back{{end}}">
+      <use href="#actor-silhouette" x="{{.X}}" y="{{.Y}}" width="{{.W}}" height="{{.H}}"/>
+    </g>
+    {{end}}
+    <path d="M0 238c101-22 188-13 279-34 73-17 136-18 201-7" fill="none" stroke="#e6eee7" stroke-opacity=".13" stroke-width="36" stroke-linecap="round"/>
+    <g class="overlay-occlusion occlusion-visual">
+      {{if eq .Number 1}}
+      <path d="M371 135h73v105h-73z" fill="url(#occlusion-hatch)" stroke="#ff6a45" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <path d="M373 136h66v37h-66z" fill="#202b29" fill-opacity=".6" stroke="#ff6a45" stroke-opacity=".35"/>
+      <text x="380" y="129">系缆柱 / 18%</text>
+      {{else if eq .Number 2}}
+      <path d="M213 112c26-8 55-1 65 21l9 112H196l4-114 13-19Z" fill="url(#occlusion-hatch)" stroke="#ff6a45" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <text x="199" y="102">C2 遮挡 C1 / 58%</text>
+      {{else if eq .Number 3}}
+      <path d="M0 66c67-2 118 42 137 98l9 106H0z" fill="url(#occlusion-hatch)" stroke="#ff6a45" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <path d="M53 72c24 3 44 27 48 61l4 63-77-4-4-81 29-39Z" fill="#111c1a" fill-opacity=".7" stroke="#ff6a45" stroke-opacity=".3"/>
+      <text x="18" y="58">OVER SHOULDER / 26%</text>
+      {{else if eq .Number 4}}
+      <path d="M301 0h48v270h-48z" fill="url(#occlusion-hatch)" stroke="#ff6a45" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <path d="M313 0h13v270h-13zM327 0h5v270h-5z" fill="#0d1715" fill-opacity=".7"/>
+      <text x="284" y="23">塔架切割 / 9%</text>
+      {{else if eq .Number 5}}
+      <path d="M0 0h480v270H0z" fill="url(#occlusion-hatch)" opacity=".72" stroke="#ff6a45" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <path d="M285 0c-52 72-87 150-94 270h289V0z" fill="#aebdb3" fill-opacity=".2"/>
+      <text x="299" y="31">FOG DENSITY / 32%</text>
+      {{else}}
+      <path d="M0 181c73 16 118 53 131 89H0z" fill="url(#occlusion-hatch)" stroke="#ff6a45" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <path d="M0 194c78 21 112 49 123 76" fill="none" stroke="#dcae69" stroke-width="3" stroke-opacity=".8"/>
+      <text x="17" y="173">前景绳索 / 7%</text>
+      {{end}}
+    </g>
+    <g class="cast-tracking overlay-occlusion">
+      {{range .BoardActors}}
+      <g transform="translate({{.X}} {{.Y}})">
+        <rect class="track-rect" x="-9" y="-11" width="{{.W}}" height="{{.H}}" rx="3"/>
+        <path class="track-leader" d="M-9 -11h-18v-10"/>
+        <text class="track-label" x="-48" y="-29">{{.Label}} · {{.Role}}</text>
+      </g>
+      {{end}}
+    </g>
+    <g class="motion-overlay overlay-motion">
+      <path class="frame-path" d="{{.FramePathD}}" fill="none" stroke="#ffb24e" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#arrow-accent)"/>
+      <circle cx="{{.FrameLabelX}}" cy="{{.FrameLabelY}}" r="3.5" fill="#ffb24e"/>
+      <g class="frame-path-label previz-label" transform="translate({{.FrameLabelX}} {{.FrameLabelY}})">
+        <rect x="0" y="-16" width="154" height="21" rx="3"/>
+        <text x="8" y="-1">{{.FrameLabel}}</text>
+      </g>
+    </g>
+    <rect x="12" y="12" width="456" height="246" rx="2" fill="none" stroke="#dbe5dd" stroke-opacity=".28" stroke-dasharray="2 7"/>
+    <path d="M240 119v32m-16-16h32" stroke="#dbe5dd" stroke-opacity=".28"/>
+    <path d="M18 31h24M18 31v24m444-24h-24m24 0v24M18 239h24m-24 0v-24m444 24h-24m24 0v-24" stroke="#e6eee8" stroke-opacity=".58"/>
+  </svg>
+  <span class="frame-grain"></span>
+  <span class="occlusion-chip"><b>{{.OcclusionBadge}}</b> 遮挡</span>
+  <span class="focus-readout">{{.FocusNote}}</span>
+</div>
+<div class="cell-caption previz-caption">
+  <span><strong>{{.OcclusionTitle}}</strong><small>{{.OcclusionDetail}}</small></span>
+  <span class="occlusion-score">{{.OcclusionBadge}}</span>
+</div>
+{{end}}
+
+{{define "finalCell"}}
+<div class="shot-frame final-frame" data-code="{{.Code}}">
+  <div class="frame-badge"><span>{{.Code}}</span>FINAL CAMERA</div>
+  <div class="frame-lens">{{.Camera}} · {{.Setup}}</div>
+  <svg class="scene-svg map-svg" viewBox="0 0 480 270" role="img" aria-label="{{.Code}} 最终机位俯视图：{{.Movement}}">
+    <rect width="480" height="270" fill="url(#map-paper)"/>
+    <rect width="480" height="270" fill="url(#map-grid)"/>
+    <path d="M295 0h185v270H249c37-80 54-172 46-270Z" fill="#b8c4bc" fill-opacity=".46" stroke="#52645a" stroke-width="1"/>
+    <path d="M277 4c9 83-4 178-37 262m32-196c44 7 81 3 119-7m-133 50c44 8 90 4 128-9m-144 53c49 8 99 5 137-9" fill="none" stroke="#6c7d73" stroke-opacity=".28"/>
+    <g class="map-buildings">
+      <path d="M27 54h126v66H27z" fill="#777e74" fill-opacity=".24" stroke="#303a33" stroke-width="1.5"/>
+      <path d="M27 120h126v58H27z" fill="#777e74" fill-opacity=".13" stroke="#303a33" stroke-width="1.2"/>
+      <path d="M33 60h114v13H33zm0 19h114v9H33z" fill="none" stroke="#4f5a51" stroke-opacity=".5"/>
+      <path d="M157 86h61v74h-61z" fill="#777e74" fill-opacity=".18" stroke="#303a33" stroke-width="1.2"/>
+      <path d="M250 201h57v49h-57z" fill="#777e74" fill-opacity=".2" stroke="#303a33" stroke-width="1"/>
+      <text class="map-room" x="39" y="48">WAREHOUSE 03</text>
+      <text class="map-room" x="39" y="171">STORAGE</text>
+      <text class="map-room" x="166" y="81">GATE</text>
+      <text class="map-room" x="330" y="259">PIER EDGE / WATER</text>
+    </g>
+    <path d="M0 239h205m-29-185v185" fill="none" stroke="#3b463e" stroke-opacity=".17" stroke-dasharray="8 5"/>
+    <g class="sight-lines">
+      {{range .MapActors}}
+      <line x1="{{$.EndX}}" y1="{{$.EndY}}" x2="{{.X}}" y2="{{.Y}}" stroke="#d8593d" stroke-opacity=".5" stroke-dasharray="3 5"/>
+      {{end}}
+    </g>
+    <g class="fov-overlay overlay-motion">
+      <polygon points="{{.FovD}}" fill="#f26545" fill-opacity=".12" stroke="#e65c3e" stroke-opacity=".56" stroke-width="1.1"/>
+      <path d="M{{.EndX}} {{.EndY}} L{{.EndX}} {{.EndY}}" stroke="none"/>
+    </g>
+    <g class="camera-path overlay-motion">
+      <path d="{{.PathD}}" fill="none" stroke="#ef6242" stroke-width="2.7" stroke-dasharray="7 5" marker-end="url(#arrow-accent)"/>
+      <circle cx="{{.StartX}}" cy="{{.StartY}}" r="5" fill="#f3eee4" stroke="#202820" stroke-width="1.8"/>
+      <text x="{{.StartX}}" y="{{.StartY}}" dx="-9" dy="17" text-anchor="end" class="map-pin-label">START</text>
+      <g transform="translate({{.EndX}} {{.EndY}})">
+        <circle r="14" fill="#f3eee4" stroke="#e65c3e" stroke-width="1.5"/>
+        <use href="#camera-mark" x="-10" y="-7" width="20" height="14"/>
+      </g>
+      <g class="map-path-label" transform="translate({{.PathLabelX}} {{.PathLabelY}})">
+        <rect x="0" y="-14" width="89" height="20" rx="3"/>
+        <text x="7" y="0">{{.PathLabel}}</text>
+      </g>
+    </g>
+    <g class="map-actors overlay-occlusion">
+      {{range .MapActors}}
+      <g class="map-actor" transform="translate({{.X}} {{.Y}})">
+        <circle r="10" fill="#f5f1e7" stroke="#1f2922" stroke-width="2"/>
+        <circle r="3" fill="#1f2922"/>
+        <path d="M10 0h17" stroke="#1f2922" stroke-width="1"/>
+        <text x="29" y="4"><tspan class="map-actor-code">{{.Label}}</tspan> {{.Role}}</text>
+      </g>
+      {{end}}
+    </g>
+    <g class="map-compass" transform="translate(447 31)">
+      <circle r="17" fill="#f5f1e7" fill-opacity=".82" stroke="#39443c" stroke-opacity=".28"/>
+      <path d="M0-11 4 2 0 0l-4 2Z" fill="#273129"/>
+      <text x="0" y="-21" text-anchor="middle">N</text>
+    </g>
+    <text x="20" y="21" class="map-title">STAGE PLAN · SCALE 1:120</text>
+    <path d="M18 251h48" stroke="#2b342d" stroke-width="1.5"/>
+    <path d="M18 247v8m48-8v8" stroke="#2b342d" stroke-width="1"/>
+    <text x="42" y="263" text-anchor="middle" class="map-scale">5 m</text>
+  </svg>
+  <span class="path-direction">{{.MoveGlyph}} {{.Direction}}</span>
+  <span class="axis-readout">{{.AxisEntry}} <b>/</b> {{.AxisExit}}</span>
+</div>
+<div class="cell-caption final-caption">
+  <span><strong>{{.Camera}} · {{.Movement}}</strong><small>END {{.EndX}} / {{.EndY}} · {{.Lens}}</small></span>
+  <span class="setup-tag">{{.Setup}}</span>
+</div>
+{{end}}
