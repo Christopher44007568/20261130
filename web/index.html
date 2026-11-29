@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071014">
+  <title>Volume / Z 层堆叠显微镜</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Volume 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-word">VOLUME<small>MICROSCOPY LAB</small></span>
+      </a>
+      <div class="specimen">
+        <span class="live-dot"></span>
+        <span>Colon mucosa</span>
+        <span class="specimen-sep">/</span>
+        <span id="stackLabel">Z-stack · 64 planes</span>
+      </div>
+      <div class="top-actions">
+        <span class="status" id="status"><i></i> 数据就绪</span>
+        <button class="icon-button" id="infoButton" type="button" aria-label="关于本项目">i</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span>03</span> PROJECTION STUDY</div>
+        <div class="intro-grid">
+          <h1>同一组织，<br><em>三种深度阅读。</em></h1>
+          <p>最大投影保留信号，深度编码恢复前后层级，体渲染揭示纤维在三维空间中的交错。所有视图共享坐标、比例与裁剪。</p>
+        </div>
+      </section>
+
+      <section class="viewer-section" aria-labelledby="overviewTitle">
+        <div class="section-head">
+          <div>
+            <span class="section-index">A / 全景</span>
+            <h2 id="overviewTitle">三联投影</h2>
+          </div>
+          <div class="legend-row" aria-label="通道图例">
+            <span><i class="swatch fiber"></i>纤维</span>
+            <span><i class="swatch nuclei"></i>细胞核</span>
+            <span class="scale-note">XY 等比例 · <b id="pixelSize">0.42</b> µm/px</span>
+          </div>
+        </div>
+
+        <div class="view-grid" id="overviewGrid">
+          <article class="mode-card" data-mode="mip">
+            <div class="card-head">
+              <div><span class="mode-number">01</span><h3>MIP</h3></div>
+              <span class="mode-tag">亮度最大投影</span>
+            </div>
+            <div class="image-frame" data-view="overview">
+              <img alt="最大强度投影" data-mode-image="mip">
+              <div class="image-loading"><span></span>正在重建</div>
+              <div class="focus-box" aria-hidden="true"></div>
+              <div class="hotspots" aria-hidden="true"></div>
+              <div class="scale-bar"><i></i><b>40 µm</b></div>
+              <div class="image-badge">Z 0—63</div>
+            </div>
+            <p class="mode-caption">最亮信号优先，细节清晰，但前后纤维会重叠。</p>
+          </article>
+
+          <article class="mode-card" data-mode="depth">
+            <div class="card-head">
+              <div><span class="mode-number">02</span><h3>Depth</h3></div>
+              <span class="mode-tag">Z 深度编码</span>
+            </div>
+            <div class="image-frame" data-view="overview">
+              <img alt="按深度着色的投影" data-mode-image="depth">
+              <div class="image-loading"><span></span>正在重建</div>
+              <div class="focus-box" aria-hidden="true"></div>
+              <div class="hotspots" aria-hidden="true"></div>
+              <div class="scale-bar"><i></i><b>40 µm</b></div>
+              <div class="image-badge">深度加权</div>
+            </div>
+            <div class="depth-legend">
+              <span>近 z=0</span><i></i><span>远 z=63</span>
+            </div>
+            <p class="mode-caption">青色退远，珊瑚色靠近；越过交叉点时关系立即显现。</p>
+          </article>
+
+          <article class="mode-card" data-mode="volume">
+            <div class="card-head">
+              <div><span class="mode-number">03</span><h3>Volume</h3></div>
+              <span class="mode-tag">正交体渲染</span>
+            </div>
+            <div class="image-frame" data-view="overview">
+              <img alt="体渲染投影" data-mode-image="volume">
+              <div class="image-loading"><span></span>正在重建</div>
+              <div class="focus-box" aria-hidden="true"></div>
+              <div class="hotspots" aria-hidden="true"></div>
+              <div class="scale-bar"><i></i><b>40 µm</b></div>
+              <div class="image-badge">32 µm 厚</div>
+            </div>
+            <p class="mode-caption">前向合成保留遮挡，亮部受局部透明度限制，不遮蔽切片。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="detail-section" aria-labelledby="detailTitle">
+        <div class="section-head detail-head">
+          <div>
+            <span class="section-index">B / 局部</span>
+            <h2 id="detailTitle">同步放大</h2>
+          </div>
+          <p>点击任一切片设置中心，或拖动查看相邻区域。</p>
+        </div>
+        <div class="detail-layout">
+          <aside class="control-panel">
+            <div class="control-kicker">LINKED VIEW</div>
+            <h3>ROI 导航</h3>
+            <div class="roi-readout">
+              <div><span>X</span><b id="roiX">—</b></div>
+              <div><span>Y</span><b id="roiY">—</b></div>
+              <div><span>视场</span><b id="roiField">—</b></div>
+            </div>
+            <label class="range-label" for="zoomControl">
+              <span>放大倍率</span><b id="zoomValue">3.6×</b>
+            </label>
+            <input class="range" id="zoomControl" type="range" min="1" max="6" step="0.1" value="3.6">
+            <div class="range-scale"><span>1×</span><span>6×</span></div>
+            <div class="button-row">
+              <button type="button" class="text-button" id="resetView">重置 ROI</button>
+              <button type="button" class="text-button active" id="hotspotToggle" aria-pressed="true"><i></i>热点标记</button>
+            </div>
+            <div class="method-note">
+              <span class="note-mark">↳</span>
+              <p>热点环直径固定为 <b>&lt; 18 px</b>，仅标注局部峰值，不覆盖切片。所有裁剪保持方形物理视场。</p>
+            </div>
+          </aside>
+
+          <div class="zoom-grid" id="zoomGrid">
+            <article class="zoom-card" data-mode="mip">
+              <div class="card-head compact">
+                <div><span class="mode-number">01</span><h3>MIP</h3></div>
+                <span class="mode-tag">DETAIL</span>
+              </div>
+              <div class="image-frame" data-view="detail">
+                <img alt="最大强度投影局部放大" data-mode-image="mip">
+                <div class="image-loading"><span></span>正在重建</div>
+                <div class="hotspots" aria-hidden="true"></div>
+                <div class="scale-bar"><i></i><b>10 µm</b></div>
+              </div>
+            </article>
+            <article class="zoom-card" data-mode="depth">
+              <div class="card-head compact">
+                <div><span class="mode-number">02</span><h3>Depth</h3></div>
+                <span class="mode-tag">DETAIL</span>
+              </div>
+              <div class="image-frame" data-view="detail">
+                <img alt="深度编码局部放大" data-mode-image="depth">
+                <div class="image-loading"><span></span>正在重建</div>
+                <div class="hotspots" aria-hidden="true"></div>
+                <div class="scale-bar"><i></i><b>10 µm</b></div>
+              </div>
+            </article>
+            <article class="zoom-card" data-mode="volume">
+              <div class="card-head compact">
+                <div><span class="mode-number">03</span><h3>Volume</h3></div>
+                <span class="mode-tag">DETAIL</span>
+              </div>
+              <div class="image-frame" data-view="detail">
+                <img alt="体渲染局部放大" data-mode-image="volume">
+                <div class="image-loading"><span></span>正在重建</div>
+                <div class="hotspots" aria-hidden="true"></div>
+                <div class="scale-bar"><i></i><b>10 µm</b></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="readout-strip" aria-label="采集参数">
+        <div><span>SPECIMEN</span><b>Colon mucosa / 02</b></div>
+        <div><span>ACQUISITION</span><b>Light sheet · 488 / 561 nm</b></div>
+        <div><span>Voxel</span><b id="voxelReadout">0.42 × 0.42 × 0.42 µm</b></div>
+        <div><span>Projection</span><b>Orthographic · linked XY</b></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>VOLUME / 2026</span>
+      <span class="footer-rule"></span>
+      <span>Go standard library rendering</span>
+      <span class="footer-right">NO THIRD-PARTY PACKAGES</span>
+    </footer>
+  </div>
+
+  <dialog id="infoDialog">
+    <button class="dialog-close" id="closeInfo" type="button" aria-label="关闭">×</button>
+    <div class="eyebrow"><span>03</span> METHOD</div>
+    <h2>三种投影，<br>一个坐标系。</h2>
+    <p>数据为程序化生成的双通道共聚焦 Z 堆叠。MIP 取每列最大强度；深度图以信号平方加权求 Z 质心；体渲染以正交射线从前向后合成。</p>
+    <p>每个面板使用相同的方形物理视场与独立 Z 间距。缩放只改变裁剪窗口，不改变 X/Y 比例。</p>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>
