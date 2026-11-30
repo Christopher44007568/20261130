@@ -1,0 +1,381 @@
+{
+  "input": "artifacts/raw_scene.png",
+  "card": {
+    "detected": true,
+    "frame": [
+      479,
+      549,
+      786,
+      760
+    ],
+    "grid": [
+      493,
+      563,
+      772,
+      746
+    ],
+    "confidence": 0.6480308210263477,
+    "patches": [
+      {
+        "row": 0,
+        "col": 0,
+        "status": "ok",
+        "medianRGB": [
+          106,
+          72,
+          51
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 5.223483352016774
+      },
+      {
+        "row": 0,
+        "col": 1,
+        "status": "ok",
+        "medianRGB": [
+          179,
+          132,
+          100
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 8.744882464804277
+      },
+      {
+        "row": 0,
+        "col": 2,
+        "status": "ok",
+        "medianRGB": [
+          90,
+          107,
+          121
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 11.051880001001807
+      },
+      {
+        "row": 0,
+        "col": 3,
+        "status": "ok",
+        "medianRGB": [
+          80,
+          95,
+          50
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 5.65428389026487
+      },
+      {
+        "row": 0,
+        "col": 4,
+        "status": "ok",
+        "medianRGB": [
+          123,
+          113,
+          137
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 12.239680261118528
+      },
+      {
+        "row": 0,
+        "col": 5,
+        "status": "ok",
+        "medianRGB": [
+          95,
+          168,
+          132
+        ],
+        "darkFraction": 0.029411764705882353,
+        "glareFraction": 0,
+        "deltaE": 10.115513103470006
+      },
+      {
+        "row": 1,
+        "col": 0,
+        "status": "ok",
+        "medianRGB": [
+          197,
+          111,
+          32
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 6.6737264071062
+      },
+      {
+        "row": 1,
+        "col": 1,
+        "status": "ok",
+        "medianRGB": [
+          73,
+          80,
+          128
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 13.042373796065082
+      },
+      {
+        "row": 1,
+        "col": 2,
+        "status": "ok",
+        "medianRGB": [
+          178,
+          79,
+          75
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 8.211568671582377
+      },
+      {
+        "row": 1,
+        "col": 3,
+        "status": "ok",
+        "medianRGB": [
+          86,
+          52,
+          82
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 9.269948466878319
+      },
+      {
+        "row": 1,
+        "col": 4,
+        "status": "ok",
+        "medianRGB": [
+          145,
+          166,
+          47
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 8.701651551503224
+      },
+      {
+        "row": 1,
+        "col": 5,
+        "status": "ok",
+        "medianRGB": [
+          207,
+          144,
+          33
+        ],
+        "darkFraction": 0.029411764705882353,
+        "glareFraction": 0,
+        "deltaE": 8.608076339196684
+      },
+      {
+        "row": 2,
+        "col": 0,
+        "status": "ok",
+        "medianRGB": [
+          51,
+          53,
+          115
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 13.486402949156524
+      },
+      {
+        "row": 2,
+        "col": 1,
+        "status": "ok",
+        "medianRGB": [
+          64,
+          130,
+          54
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 7.239987314752422
+      },
+      {
+        "row": 2,
+        "col": 2,
+        "status": "occluded",
+        "medianRGB": [
+          161,
+          45,
+          43
+        ],
+        "darkFraction": 0.24598930481283424,
+        "glareFraction": 0
+      },
+      {
+        "row": 2,
+        "col": 3,
+        "status": "occluded",
+        "medianRGB": [
+          199,
+          164,
+          23
+        ],
+        "darkFraction": 0.2807486631016043,
+        "glareFraction": 0
+      },
+      {
+        "row": 2,
+        "col": 4,
+        "status": "ok",
+        "medianRGB": [
+          172,
+          75,
+          114
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 11.70947068838187
+      },
+      {
+        "row": 2,
+        "col": 5,
+        "status": "ok",
+        "medianRGB": [
+          7,
+          117,
+          124
+        ],
+        "darkFraction": 0.029411764705882353,
+        "glareFraction": 0,
+        "deltaE": 11.406919145855316
+      },
+      {
+        "row": 3,
+        "col": 0,
+        "status": "glare",
+        "medianRGB": [
+          250,
+          241,
+          217
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0.2816399286987522
+      },
+      {
+        "row": 3,
+        "col": 1,
+        "status": "ok",
+        "medianRGB": [
+          184,
+          176,
+          154
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 12.098743550691053
+      },
+      {
+        "row": 3,
+        "col": 2,
+        "status": "ok",
+        "medianRGB": [
+          147,
+          141,
+          123
+        ],
+        "darkFraction": 0,
+        "glareFraction": 0,
+        "deltaE": 10.436118762676243
+      },
+      {
+        "row": 3,
+        "col": 3,
+        "status": "occluded",
+        "medianRGB": [
+          80,
+          76,
+          64
+        ],
+        "darkFraction": 0.3235294117647059,
+        "glareFraction": 0
+      },
+      {
+        "row": 3,
+        "col": 4,
+        "status": "occluded",
+        "medianRGB": [
+          76,
+          72,
+          62
+        ],
+        "darkFraction": 0.2549019607843137,
+        "glareFraction": 0
+      },
+      {
+        "row": 3,
+        "col": 5,
+        "status": "ok",
+        "medianRGB": [
+          48,
+          44,
+          37
+        ],
+        "darkFraction": 0.029411764705882353,
+        "glareFraction": 0,
+        "deltaE": 5.113464819075202
+      }
+    ],
+    "skippedCount": 5,
+    "neutralPatchesUsed": 3
+  },
+  "whiteBalance": {
+    "gainsEstimated": [
+      0.9056386907771098,
+      1,
+      1.25
+    ],
+    "gainsApplied": [
+      0.9638281655478084,
+      1,
+      1.0958333313465118
+    ],
+    "limitMin": 0.8,
+    "limitMax": 1.25
+  },
+  "productGuard": {
+    "alpha": 0.38333332538604736,
+    "minSaturationRetention": 0.9
+  },
+  "skin": {
+    "pixelCount": 42286,
+    "bbox": [
+      267,
+      243,
+      445,
+      626
+    ],
+    "meanRGB": [
+      160,
+      110,
+      81
+    ],
+    "meanLab": [
+      50.74642344637446,
+      16.308392519020494,
+      23.86257133661801
+    ]
+  },
+  "exposure": {
+    "highlightClipPct": 1.1101693766725778,
+    "shadowClipPct": 0.8046095641993571,
+    "meanLuma": 0.2328203131593053
+  },
+  "errorHeatmap": {
+    "meanDeltaE": 9.422535554505094,
+    "maxDeltaE": 13.486402949156524
+  },
+  "outputs": {
+    "corrected": "out/corrected_preview.png",
+    "heatmap": "out/error_heatmap.png",
+    "raw": "out/raw_annotated.png"
+  }
+}
