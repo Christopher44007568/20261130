@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1115">
+  <title>RoadTrace · 三维路线贴合追踪</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">RT</span>
+        <span class="brand-copy"><b>ROADTRACE</b><small>TERRAIN CONTACT LAB</small></span>
+      </div>
+      <div class="top-right">
+        <div class="micro-stat"><small>SIM CLOCK</small><span id="clock">00:00.00</span></div>
+        <div class="status-pill is-live" id="statusPill"><i></i><span id="statusText">LIVE</span></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">3D ROUTE / CONTACT SOLVER</span>
+          <h1>贴着山路，<em>不漂移</em>。</h1>
+          <p>样条朝向、路面高程与时刻插值共享同一条弧长轴。四帧连续采样，车体避让内侧切坡，轮胎始终落在地面上。</p>
+        </div>
+        <div class="capabilities">
+          <div><span>01</span><b>CATMULL-ROM</b><small>解析切线 / closed loop</small></div>
+          <div><span>02</span><b>CONTACT-LOCK</b><small>4 tires + 15 body probes</small></div>
+          <div><span>03</span><b>TEMPORAL LERP</b><small>time → distance → pose</small></div>
+        </div>
+      </section>
+
+      <section class="transport" aria-label="Playback">
+        <button class="play-button" id="playButton" type="button" aria-label="Pause playback">
+          <span class="icon" id="playIcon">Ⅱ</span>
+          <span id="playLabel">PAUSE</span>
+        </button>
+        <div class="transport-main">
+          <div class="transport-line">
+            <span class="transport-title" id="modeLabel">4-FRAME CONTINUOUS CAPTURE</span>
+            <span class="transport-time"><b id="clockInline">00:00.00</b><i>/</i><span id="durationLabel">00:00.00</span></span>
+          </div>
+          <input id="scrubber" class="scrubber" type="range" min="0" max="1" step="0.01" value="0" aria-label="Route time">
+        </div>
+        <div class="transport-metric"><small>SPEED</small><span><b id="speedReadoutTop">0.0</b> km/h</span></div>
+      </section>
+
+      <div id="scene">{{.Scene}}</div>
+
+      <footer class="footer">
+        <span><i class="legend-dot"></i>同一时间样本驱动光标与车辆</span>
+        <span>Go 1.23+ / standard library only / zero external modules</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>window.__SIM_DURATION__ = {{.Duration}};</script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
