@@ -1,0 +1,35 @@
+{
+  "name": "clean room",
+  "room": {
+    "polygon": [
+      {"x": 0, "y": 0}, {"x": 6, "y": 0},
+      {"x": 6, "y": 5}, {"x": 0, "y": 5}
+    ],
+    "height": 2.7
+  },
+  "doors": [
+    {
+      "id": "D1",
+      "hinge": {"x": 0, "y": 1.0},
+      "width": 0.9,
+      "thickness": 0.04,
+      "height": 2.05,
+      "closedAngle": 90,
+      "openAngle": 0,
+      "swingCCW": false,
+      "requiredOpenAngle": 90
+    }
+  ],
+  "furniture": [
+    {"id": "sofa", "center": {"x": 3.5, "y": 4.2}, "width": 2.0, "depth": 0.9, "height": 0.85, "rotDeg": 0},
+    {"id": "table", "center": {"x": 3.5, "y": 2.8}, "width": 1.1, "depth": 0.6, "height": 0.45, "rotDeg": 0},
+    {"id": "bookshelf", "center": {"x": 5.4, "y": 4.2}, "width": 0.8, "depth": 0.35, "height": 2.0, "rotDeg": 90, "fixed": true}
+  ],
+  "routes": [
+    {
+      "id": "entry-path",
+      "points": [{"x": 1.4, "y": 1.4}, {"x": 1.4, "y": 2.0}, {"x": 3.0, "y": 2.0}],
+      "requiredWidth": 0.9
+    }
+  ]
+}
